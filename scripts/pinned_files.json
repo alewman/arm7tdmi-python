@@ -1,0 +1,38 @@
+[
+ {
+  "path": "reference/docs/arm7tdmi-trm-DDI0029G.pdf",
+  "url": "https://documentation-service.arm.com/static/5e8e1323fd977155116a3129",
+  "sha256": "cb608fa1b6db25c455df93d1a40bc6d12fd6a9d7c3d136011f2e722be0b7225a",
+  "size": 1626856,
+  "kind": "document",
+  "license": "ARM proprietary notice; free download from ARM",
+  "note": "ARM7TDMI (Rev 3) Technical Reference Manual, ARM DDI 0029G (2001), served by ARM; chapter 6 is the cycle-by-cycle tables timing.md converts. A Microchip-hosted copy of the same issue differs in bytes and is not used"
+ },
+ {
+  "path": "reference/docs/arm7tdmi-datasheet-DDI0029E.pdf",
+  "url": "https://www.dwedit.org/files/ARM7TDMI.pdf",
+  "sha256": "2472a29d8d2f580d38d2d4975e8aaffcca033e96605d1c20325ba69b24e9f484",
+  "size": 1320899,
+  "kind": "document",
+  "license": "ARM proprietary notice; third-party host",
+  "note": "ARM7TDMI Data Sheet, ARM DDI 0029E (August 1995): the only ARM-issued document with the full ARM and Thumb instruction set chapters (4 and 5) for this core; chapter 10 holds the same cycle tables as the TRM's chapter 6"
+ },
+ {
+  "path": "reference/docs/gbatek.htm",
+  "url": "https://problemkaputt.de/gbatek.htm",
+  "sha256": "919ca0deac2fe11ecc4eda95fd95157772dd72e2ad69fff61bdbaa9fb53121c8",
+  "size": 5032449,
+  "kind": "live-document",
+  "license": "Martin Korth, free to read",
+  "note": "GBATEK (fetched 2026-10-21): only its ARM CPU chapters are used here (instruction timings, the GBA's view of misaligned and unpredictable cases); the URL always serves the newest revision"
+ },
+ {
+  "path": "reference/docs/bmchtech-multiply.html",
+  "url": "https://bmchtech.github.io/post/multiply/",
+  "sha256": "466ed70f0092e52f59e3b06f46040f8e0ce07cad966d23452bd08eea5c4521d0",
+  "size": 94545,
+  "kind": "live-document",
+  "license": "author's blog",
+  "note": "zayd, 'Solving the Mystery of ARM7TDMI Multiply Carry Flag' (2024-10-22): the Booth-multiplier model of MUL's C flag and early termination, fuzzed against a GBA; its code is pinned as multiplication-algorithm"
+ }
+]

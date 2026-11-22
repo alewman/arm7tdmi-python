@@ -1,0 +1,75 @@
+[
+ {
+  "id": "C1",
+  "action": "map",
+  "cases": "every fetch or access that follows an I cycle, and the final next-fetch type after one",
+  "core_follows": "TRM 3.3.4: the fetch after an I cycle is a merged IS cycle, S",
+  "comparison": "every core access is passed through arm7tdmi_python.gba_access(access, after_idle), the helper gba-python uses, before comparing",
+  "evidence": "TRM (manufacturer); the corpus, NBA and mGBA time it N and pass mGBA suite's hardware-captured timing tests. User decision 1."
+ },
+ {
+  "id": "C2",
+  "action": "exclude",
+  "cases": "executed ARM LDR/STR/LDRB/STRB/LDRH/STRH/LDRSB/LDRSH with Rn = R15 and write-back (W, or post-indexed), and LDM/STM with Rn = R15 and W",
+  "core_follows": "neither: the core refills after writing R15, as every other write to R15 does",
+  "comparison": "skipped; reported as a count, never as passes",
+  "evidence": "none. The corpus README lists write-back with R15 as its one known issue; NanoBoyAdvance run closed box does not refill; DS 4.9/4.11 say 'must not'."
+ },
+ {
+  "id": "C3",
+  "action": "none",
+  "cases": "refill fetches after a PC write with low bits set",
+  "core_follows": "the corpus: fetch addresses have bits 1:0 (ARM) or bit 0 (Thumb) cleared",
+  "comparison": "as recorded",
+  "evidence": "the corpus is the only source with an opinion about the pins; the GBA's bus cannot tell"
+ },
+ {
+  "id": "C4",
+  "action": "none",
+  "cases": "LDRSH/LDSH from an odd address",
+  "core_follows": "the corpus: width 16, the sign-extended byte at the address",
+  "comparison": "as recorded",
+  "evidence": "TRM table 6-9: MAS is the instruction's transfer size; the value agrees everywhere (U2)"
+ },
+ {
+  "id": "C5",
+  "action": "none",
+  "cases": "the undefined-instruction trap",
+  "core_follows": "TRM table 6-21: an I cycle before the vector fetch (user decision 5)",
+  "comparison": "the corpus has no I cycles, so its reads and writes compare unchanged; the I-cycle comparison against the NBA referee expects NBA + 1",
+  "evidence": "TRM (manufacturer) against NBA (emulator)"
+ },
+ {
+  "id": "C6",
+  "action": "override",
+  "cases": "executed CP14 MRC p14,0,Rd,c0,c0,0 and MRC p14,0,Rd,c1,c0,0 (Rd = R15 sets the flags), and MCR p14,0,R1,c1,c0,0",
+  "core_follows": "hardware: no trap (alyosha-tas arm/Coprocessor_14, run on a GBA Player)",
+  "comparison": "expected = the prefetch only on the bus; MRC writes the prefetched opcode (or its top four bits to N Z C V); MCR changes nothing (tests/sst_runner.py cp14_expected)",
+  "evidence": "hardware-captured for these encodings only. User decision 3."
+ },
+ {
+  "id": "C6",
+  "action": "exclude",
+  "cases": "every other executed CP14 MRC/MCR",
+  "core_follows": "the same no-trap rule, untested on hardware",
+  "comparison": "skipped; reported as a count. Expected values made from the core's own rule would test the core against itself.",
+  "evidence": "none. User decision 3."
+ },
+ {
+  "id": "C7",
+  "action": "exclude-file",
+  "file": "thumb_undefined_bcc",
+  "cases": "Thumb 0xDE00-0xDEFF, all 50,000",
+  "core_follows": "the undefined trap, provisionally (ARM's rule; mGBA and ares agree; the corpus and NBA branch)",
+  "comparison": "skipped; reported as a count until a hardware test ROM decides",
+  "evidence": "none: a 2-2 split between emulators. User decision 4."
+ },
+ {
+  "id": "C10",
+  "action": "ignore",
+  "cases": "SWP and SWPB reads",
+  "core_follows": "TRM table 6-14: LOCK in both the read and the write",
+  "comparison": "LOCK is dropped from the core's reads before comparing; writes compare it",
+  "evidence": "TRM (manufacturer); the corpus and NBA mark only the write"
+ }
+]

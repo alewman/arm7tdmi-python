@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Status
+
+**2026-11-19: rungs 0 to 4 pass after the wave-2 provenance rewrite** (local
+git only; private remote `alewman/arm7tdmi-python`, not pushed). Every piece
+first written with NanoBoyAdvance's source open was removed unread and
+rewritten from permitted sources (docs/provenance.md "Wave 2").
+
+| Rung | Command | Result (2026-11-19, PyPy 7.3.20) |
+| --- | --- | --- |
+| 0 | `pytest tests/test_tables.py tests/test_bus_schedule.py tests/test_readability.py` | all pass; `scripts/gen_tables.py --check` clean |
+| 1 | `python scripts/sst_gate.py` | 2,192,923 of 2,192,923 gated cases; excluded C2 5,578, C6 1,499, C7 50,000; overridden C6 1 (unchanged) |
+| 1 (I cycles) | `python scripts/referee_icycles.py` | 2,118,750 agree with NanoBoyAdvance run closed box; C5 74,016; C11 156; none unexplained (unchanged) |
+| 2-3 | `pytest tests/test_roms.py` | 15 of 15 ROMs (jsmolka arm, thumb; alyosha-tas arm, thumb blx, cpy, Push_no_regs, Coprocessor_14, eight LDM^ glitch tests); the pre-rewrite core passed 11 of these 15 |
+| 4 | `python scripts/multiply_judge.py` | 7,000,000 of 7,000,000 |
+| tools | `python scripts/disasm_judge.py` | no unexplained differences against mGBA (closed box), MAME, objdump; GNU as round trip clean |
+| all | `pytest` | 502 passed, slow included (before: 492; the 10 added are rung-3 ROMs) |
+
+Not judged here (need a board's timer or interrupts; rung 5 in gba-python):
+alyosha-tas `psr` (U14) and `thumb/Pop_no_regs` (C11's timing).
+
+## Next
+
+- gba-python re-pins this core to pick up the rewrite (public API unchanged).
+- Behaviours resting only on closed-box emulator measurements are listed in
+  docs/undocumented-behavior.md "Open items"; there is no GBA hardware on hand.
+- The git history still holds the removed code and the cartridge logo
+  (`4d8d2ab`): rewrite it before the repository goes public.
+- `booth_multiply` (the zlib model) is slower than the removed carry
+  functions; it runs for multiplies with S set and every Thumb MUL. A board
+  heavy in Thumb MUL may notice.

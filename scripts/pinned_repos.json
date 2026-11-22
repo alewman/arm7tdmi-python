@@ -1,0 +1,127 @@
+[
+ {
+  "path": "reference/src/SingleStepTests-ARM7TDMI",
+  "url": "https://github.com/SingleStepTests/ARM7TDMI",
+  "rev": "e3097d88d428752736b949d94c094d5da50f0db6",
+  "date": "2025-06-13T13:52:12-04:00",
+  "sparse": [],
+  "license": "MIT",
+  "note": "45 files x 50,000 single-instruction cases (2.25M), generated from a NanoBoyAdvance fork (emulator-derived: detector-grade, see validation.md); ~840 MB"
+ },
+ {
+  "path": "reference/src/jsmolka-gba-tests",
+  "url": "https://github.com/jsmolka/gba-tests",
+  "rev": "a7113b67e63f83a9b321696ddd7042ccfad6c881",
+  "date": "2025-04-19T16:42:59+02:00",
+  "sparse": [],
+  "license": "MIT",
+  "note": "jsmolka's arm.gba and thumb.gba (prebuilt) with FASMARM sources; results asserted in code"
+ },
+ {
+  "path": "reference/src/alyosha-gba-tests",
+  "url": "https://github.com/alyosha-tas/gba-tests",
+  "rev": "66f5f1d60cd7030b600606886c76f5c821ecaf9d",
+  "date": "2026-07-04T14:25:46-04:00",
+  "sparse": [],
+  "license": "MIT",
+  "note": "alyosha-tas's fork of jsmolka's tests adding hardware-verified (GBP) CPU corners: LDM^ bank glitch, PSR, CP14 MRC/MCR, prefetcher, timing"
+ },
+ {
+  "path": "reference/src/armwrestler-gba-fixed",
+  "url": "https://github.com/destoer/armwrestler-gba-fixed",
+  "rev": "802e55ad61b421f4bbbc6f74f96aa4e5df4d630f",
+  "date": "2020-06-05T19:16:37+01:00",
+  "sparse": [],
+  "license": "none stated",
+  "note": "ARMWrestler (interactive, needs keypad + display: a board-level test) with destoer's fix from Arisotura's arm7wrestler"
+ },
+ {
+  "path": "reference/src/FuzzARM",
+  "url": "https://github.com/DenSinH/FuzzARM",
+  "rev": "a675329cd57da48e3e406216ba2d79dd7e09ee20",
+  "date": "2022-06-14T19:16:14+02:00",
+  "sparse": [],
+  "license": "GPL-3.0",
+  "note": "DenSinH's random test ROM generator plus 5 prebuilt ROMs; expected values computed by its Python generator (emulator-derived)"
+ },
+ {
+  "path": "reference/src/mgba-suite",
+  "url": "https://github.com/mgba-emu/suite",
+  "rev": "e6942030d25ffe3ba76c72b73a86da073ec857cc",
+  "date": "2026-07-08T17:15:19-07:00",
+  "sparse": [],
+  "license": "MIT",
+  "note": "mGBA's hardware-captured test suite source (carry, multiply-long, shifter are CPU tests); needs devkitARM to build"
+ },
+ {
+  "path": "reference/src/NanoBoyAdvance",
+  "url": "https://codeberg.org/nba-emu/NanoBoyAdvance",
+  "rev": "e8482c1efc6cde3f553e8170a51abea71cee426e",
+  "date": "2026-07-26T15:48:36+02:00",
+  "sparse": [
+   "/src/nba/src/arm/",
+   "/src/nba/include/",
+   "/LICENSE",
+   "/README.md"
+  ],
+  "license": "GPL-3.0",
+  "note": "NBA master (Codeberg; the GitHub repository closed 2026-06-21 with an identical ARM core); its ARM core is the referee the NBA driver builds (a GPL tool kept outside the repository, ARM7TDMI_GPL_TOOLS; referees/README.md)"
+ },
+ {
+  "path": "reference/src/mgba",
+  "url": "https://github.com/mgba-emu/mgba",
+  "rev": "fd9dc5c2cbf234365068855851107e762fc6211b",
+  "date": "2026-10-18T18:59:39-07:00",
+  "sparse": [
+   "/src/arm/",
+   "/include/mgba/internal/arm/",
+   "/LICENSE"
+  ],
+  "license": "MPL-2.0",
+  "note": "mGBA's ARM core (detector)"
+ },
+ {
+  "path": "reference/src/ares",
+  "url": "https://github.com/ares-emulator/ares",
+  "rev": "9408cb43d4948fc3ea6e152a307a34348df3fe04",
+  "date": "",
+  "sparse": [
+   "/ares/component/processor/arm7tdmi/",
+   "/LICENSE"
+  ],
+  "license": "ISC",
+  "note": "ares' ARM7TDMI component (detector)"
+ },
+ {
+  "path": "reference/src/SkyEmu",
+  "url": "https://github.com/skylersaleh/SkyEmu",
+  "rev": "9b6bbb6aa73cebae6cb52ea60d04f803acadc480",
+  "date": "",
+  "sparse": [
+   "/src/arm7.h",
+   "/LICENSE"
+  ],
+  "license": "MIT",
+  "note": "SkyEmu's single-header ARM7 core (detector)"
+ },
+ {
+  "path": "reference/src/mame",
+  "url": "https://github.com/mamedev/mame",
+  "rev": "f379cd060ac3b2bd567ebbd0957aed059d6895ff",
+  "date": "",
+  "sparse": [
+   "/src/devices/cpu/arm7/"
+  ],
+  "license": "BSD-3-Clause for the arm7 core",
+  "note": "MAME 0.285's arm7 core, the version installed here (detector; instruction-level, not cycle-exact)"
+ },
+ {
+  "path": "reference/src/multiplication-algorithm",
+  "url": "https://github.com/zaydlang/multiplication-algorithm",
+  "rev": "29cef09501154a8d6ed63c52cde9c3e8be1b5034",
+  "date": "",
+  "sparse": [],
+  "license": "Zlib (LICENSE: Copyright (c) 2024 zaydlang)",
+  "note": "zayd's Booth-multiplier model of MUL carry and cycle count (the code behind bmchtech-multiply.html)"
+ }
+]

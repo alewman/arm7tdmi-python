@@ -1,0 +1,31 @@
+arm7tdmi-python is MIT-licensed (LICENSE). It contains code from these sources,
+whose notices follow.
+
+------------------------------------------------------------------------------
+src/arm7tdmi_python/_multiply.py, function booth_multiply and its helpers:
+an altered Python transcription of zaydlang's multiplication-algorithm
+(impl.h, bitwise.h, commit 29cef09), https://github.com/zaydlang/multiplication-algorithm
+
+Copyright (c) 2024 zaydlang
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use
+of this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+    1. The origin of this software must not be misrepresented; you must not
+       claim that you wrote the original software. If you use this software in
+       a product, an acknowledgment in the product documentation would be
+       appreciated but is not required.
+    2. Altered source versions must be plainly marked as such, and must not be
+       misrepresented as being the original software.
+    3. This notice may not be removed or altered from any source distribution.
+
+------------------------------------------------------------------------------
+The tools under referees/ are not part of the package and keep the licences of
+what they link (referees/README.md): mGBA (MPL-2.0), zaydlang's
+multiplication-algorithm (Zlib). The NanoBoyAdvance referee's driver
+(GPL-3.0-or-later) is kept outside this repository.

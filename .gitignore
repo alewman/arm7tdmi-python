@@ -1,0 +1,34 @@
+# Python and package builds
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments and tooling
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Fetched references, test programs and the referee builds;
+# scripts/fetch_references.py fills reference/ from scripts/pinned_files.json
+# and scripts/pinned_repos.json, scripts/build_referees.py fills
+# reference/build/. Never commit them: third-party documents, programs and
+# source trees (some GPL-3.0), and binaries linked against them.
+reference/
+tests/test_roms/
+
+# The GBA BIOS is bring-your-own: never commit one.
+*.bin
+gba_bios*
+
+# Code removed unread in the 2026-11-19 provenance rewrite; never read, never committed.
+trash/
+
+# Built locally: its header carries the cartridge logo (Nintendo artwork), copied at build
+# time from a cartridge image the player supplies (tests/hw/thumb_undefined/build.py).
+tests/hw/thumb_undefined/thumb_undefined.gba
