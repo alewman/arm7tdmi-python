@@ -304,8 +304,14 @@ class CoreMixin:
     def _step(self) -> None:
         if self.fiq and not self._fiq_masked:
             self._take_interrupt(0x1C, 0x11, mask_fiq=True)
+            # The entry set I (and F); the next sample is gated by those masks, not by the
+            # interrupted instruction's (U14), or a still-high line is taken again at the vector.
+            self._irq_masked = bool(self.cpsr & MASK_I)
+            self._fiq_masked = bool(self.cpsr & MASK_F)
         elif self.irq and not self._irq_masked:
             self._take_interrupt(0x18, 0x12, mask_fiq=False)
+            self._irq_masked = bool(self.cpsr & MASK_I)
+            self._fiq_masked = bool(self.cpsr & MASK_F)
         else:
             self._irq_masked = bool(self.cpsr & MASK_I)
             self._fiq_masked = bool(self.cpsr & MASK_F)

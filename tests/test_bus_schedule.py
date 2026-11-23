@@ -191,6 +191,30 @@ def test_irq_entry(thumb):
     assert cycles(log) == [first, ("N", 0x18, 32), ("S", 0x1C, 32)] and after == "S"
 
 
+@pytest.mark.parametrize("line", ["irq", "fiq"])
+def test_entry_masks_the_still_high_line(line):
+    """After IRQ (FIQ) entry the line is still high, but the entry set I (and F): the next
+    step runs the instruction at the vector, not a second entry (U14, TRM 2.8.4-2.8.5)."""
+    vector = 0x18 if line == "irq" else 0x1C
+    fetched: list[int] = []
+
+    def read(address: int, width: int, access: int) -> int:
+        fetched.append(address)
+        return 0xE1A00000  # MOV R0, R0
+
+    cpu = ARM7TDMI(read, lambda *a: None, lambda a: None)
+    registers = [0] * 16
+    registers[15] = PC_ARM + 8
+    cpu.restore_state(CPUState(registers=registers, cpsr=SYS, pipeline=[0xE1A00000] * 2,
+                               next_fetch_seq=True))  # fmt: skip
+    setattr(cpu, line, True)
+    cpu.step()
+    assert cpu.pending_interrupt() is None
+    fetched.clear()
+    cpu.step()  # the vector's first instruction: one fetch, two words past it
+    assert fetched == [vector + 8] and cpu.cpsr & 0x1F == (0x12 if line == "irq" else 0x11)
+
+
 def test_access_bits():
     """Fetches carry CODE; SWP's read and write carry LOCK (TRM table 6-14, C10)."""
     log, _ = run(0xE1010092, {1: ALU})
