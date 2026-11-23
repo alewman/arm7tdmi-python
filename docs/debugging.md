@@ -68,7 +68,7 @@ record.instruction.text                             # what the core ran
   breakpoint or watchpoint stops it first.
 - **Interrupt lines**: `cpu.irq` and `cpu.fiq`. `cpu.pending_interrupt()` says
   what the next step takes, decided exactly as `step()` decides it, with the
-  masks of the instruction that just ended (U14).
+  masks of the instruction that just ended and the current ones (U14).
 - **Bus tracking** works by wrapping the core's `read`, `write` and `idle`
   callbacks, the same objects the core calls. `close()` puts the host's back.
 

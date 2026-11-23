@@ -282,8 +282,10 @@ class CoreMixin:
     def step(self) -> int:
         """Run one instruction, or take a pending interrupt; return the bus cycles made.
 
-        The lines ``irq`` and ``fiq`` are sampled here, at the end of the previous instruction,
-        gated by the masks in force when that instruction started (U14, TRM 2.8.4-2.8.5).
+        The lines ``irq`` and ``fiq`` are sampled here, at the end of the previous instruction
+        (TRM 2.8.4-2.8.5). A line is masked only if its bit was set both when that instruction
+        started and when it ended: setting I or F acts one instruction late, clearing it acts at
+        once (U14).
         """
         self._cycles = 0
         glitch = self._glitch_next
@@ -302,13 +304,17 @@ class CoreMixin:
         return self._cycles
 
     def _step(self) -> None:
-        if self.fiq and not self._fiq_masked:
+        # U14: masked only if masked when the last instruction started (setting the bit acts
+        # one instruction late: TEST ROM alyosha-tas psr) and still masked now (clearing it acts
+        # at once: TEST ROM alyosha-tas irq/IRQ_sub and IRQ_sub_slow with Nintendo's BIOS).
+        cpsr = self.cpsr
+        if self.fiq and not (self._fiq_masked and cpsr & MASK_F):
             self._take_interrupt(0x1C, 0x11, mask_fiq=True)
             # The entry set I (and F); the next sample is gated by those masks, not by the
             # interrupted instruction's (U14), or a still-high line is taken again at the vector.
             self._irq_masked = bool(self.cpsr & MASK_I)
             self._fiq_masked = bool(self.cpsr & MASK_F)
-        elif self.irq and not self._irq_masked:
+        elif self.irq and not (self._irq_masked and cpsr & MASK_I):
             self._take_interrupt(0x18, 0x12, mask_fiq=False)
             self._irq_masked = bool(self.cpsr & MASK_I)
             self._fiq_masked = bool(self.cpsr & MASK_F)
@@ -323,10 +329,11 @@ class CoreMixin:
     def pending_interrupt(self) -> int | None:
         """What the next :meth:`step` takes instead of an instruction: ``0x11`` (FIQ) or
         ``0x12`` (IRQ), the mode it enters, or None. Decided as ``step()`` decides it, with the
-        masks of the instruction that just ended (U14). For debuggers; changes nothing."""
-        if self.fiq and not self._fiq_masked:
+        masks of the instruction that just ended and the current ones (U14). For debuggers;
+        changes nothing."""
+        if self.fiq and not (self._fiq_masked and self.cpsr & MASK_F):
             return 0x11
-        if self.irq and not self._irq_masked:
+        if self.irq and not (self._irq_masked and self.cpsr & MASK_I):
             return 0x12
         return None
 

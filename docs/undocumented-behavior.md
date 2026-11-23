@@ -133,15 +133,24 @@ agrees). `TST`/`TEQ`/`CMP`/`CMN` with Rd = 15 (the ARMv2 "P" forms) are test
 operations whose result is not written, and they also restore the CPSR
 (OBSERVED, corpus). No hardware evidence.
 
-**U14. The I and F masks act one instruction late.** The core samples the
-interrupt lines at the end of each instruction, gated by the I/F bits in force
-when **that instruction started** (DOC: TRM 2.8.4–2.8.5, the lines are
-sampled at instruction boundaries; the one-instruction delay is a HYPOTHESIS
-until the TEST ROM below runs on a board). So `MSR CPSR_c, #0x92` that sets I still
-lets an IRQ asserted during it be taken after it, and clearing I lets an IRQ
-in only after the next instruction. TEST ROM: alyosha-tas `psr` checks "timing
-of disabling interrupts when disabling via S bit set" on hardware; it needs
-a board's interrupt controller, so it is judged at rung 5 (gba-python).
+**U14. Setting I or F acts one instruction late; clearing it acts at once.** The
+core samples the interrupt lines at the end of each instruction (DOC: TRM
+2.8.4–2.8.5, "checks for a LOW level on the output of the FIQ synchronizer at the
+end of each instruction" when the flag is clear). A line is masked only if its
+bit was set both when that instruction **started** and when it **ended**. So
+`MSR CPSR_c, #0x92` that sets I still lets an IRQ asserted during it be taken
+after it (TEST ROM: alyosha-tas `psr`, "timing of disabling interrupts when
+disabling via S bit set", run on a GBA Player; judged on gba-python's board, it
+fails with masks sampled only at the end), and an instruction that clears I
+(`MSR`, or `SUBS PC, LR, #4` restoring a CPSR with I clear) lets a pending IRQ in
+right after it (TEST ROM: alyosha-tas `irq/IRQ_sub` and `irq/IRQ_sub_slow` with
+Nintendo's BIOS, whose IRQ return at 0x138 ends in `SUBS PC, LR, #4` with the next
+IRQ pending: both pass with this rule and fail, r12 = 251 and 244, when clearing
+also acts one instruction late; gba-python 2026-11-23). The reset core of
+2026-11-19 had clearing act late too; that cost the mGBA suite's "Timer
+count-up" table 224 of its 936 cases (not hardware-calibrated, owner's ruling;
+recorded, not used as the judge). F follows I by analogy (HYPOTHESIS: the GBA
+has no FIQ source to test it).
 
 **U15. Mode bits.** Bit 4 of the mode field reads 1 after any MSR that writes
 the control field (TEST ROM: alyosha-tas `psr` ReadMe, "upper bit of mode

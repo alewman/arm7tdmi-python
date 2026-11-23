@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
+**2026-11-23: U14 corrected on gba-python's board.** Setting I or F still acts one
+instruction late, but clearing it now acts at once: with Nintendo's BIOS, alyosha-tas
+`irq/IRQ_sub` and `irq/IRQ_sub_slow` (hardware-captured) pass only this way, and `psr`
+passes only with setting late (docs/undocumented-behavior.md U14). Unit test
+`test_irq_mask_change`; `pytest` 507 passed; `scripts/sst_gate.py` 2,192,923 of 2,192,923
+(unchanged). gba-python's mGBA-suite "Timer count-up" goes back to 936/936 (retail BIOS).
+
 **2026-11-19: rungs 0 to 4 pass after the wave-2 provenance rewrite** (local
 git only; private remote `alewman/arm7tdmi-python`, not pushed). Every piece
 first written with NanoBoyAdvance's source open was removed unread and

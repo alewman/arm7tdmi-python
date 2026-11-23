@@ -215,6 +215,33 @@ def test_entry_masks_the_still_high_line(line):
     assert fetched == [vector + 8] and cpu.cpsr & 0x1F == (0x12 if line == "irq" else 0x11)
 
 
+@pytest.mark.parametrize(
+    ("cpsr", "msr", "taken"),
+    [
+        (SYS | 0x80, 0xE321F01F, True),  # clears I: the IRQ is taken right after it
+        (SYS, 0xE321F09F, True),  # sets I: still taken right after it (one instruction late)
+        (SYS | 0x80, 0xE321F09F, False),  # I set before and after: masked
+    ],
+)
+def test_irq_mask_change(cpsr, msr, taken):
+    """U14: a line is masked only if I was set when the instruction started and is still set
+    when it ends (TEST ROM: alyosha-tas psr for setting; irq/IRQ_sub and IRQ_sub_slow with
+    Nintendo's BIOS for clearing)."""
+    def read(address: int, width: int, access: int) -> int:
+        cpu.irq = True  # the line rises during the MSR's first cycle
+        return 0xE1A00000  # MOV R0, R0
+
+    cpu = ARM7TDMI(read, lambda *a: None, lambda a: None)
+    registers = [0] * 16
+    registers[15] = PC_ARM + 8
+    cpu.restore_state(CPUState(registers=registers, cpsr=cpsr, pipeline=[msr, 0xE1A00000],
+                               next_fetch_seq=True))  # fmt: skip
+    cpu.step()  # the MSR
+    assert (cpu.pending_interrupt() == 0x12) is taken
+    cpu.step()
+    assert (cpu.cpsr & 0x1F == 0x12) is taken
+
+
 def test_access_bits():
     """Fetches carry CODE; SWP's read and write carry LOCK (TRM table 6-14, C10)."""
     log, _ = run(0xE1010092, {1: ALU})
