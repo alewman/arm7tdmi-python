@@ -77,7 +77,7 @@ Measured here (`scripts/sst_census.py`):
 `scripts/build_referees.py` builds NBA's ARM core from the pinned Codeberg
 tree (the GitHub repository closed on 2026-06-21) with stand-in Bus and
 Scheduler headers (`nba/shim`, GPL-3.0-or-later, kept outside the repository and found
-through `ARM7TDMI_GPL_TOOLS`; referees/README.md).
+at `$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba/`; referees/README.md).
 It is a closed box: its results are OBSERVED and its source is not read. `scripts/referee_sst.py` loads each case into
 it, runs one instruction and compares state and bus (with I cycles removed).
 

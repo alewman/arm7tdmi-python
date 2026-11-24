@@ -139,8 +139,9 @@ removed history held the NBA-read code that Wave 2 rewrote, the logo ROM `4d8d2a
 the owner's full name in commit metadata. Before the reset, the NBA referee's driver and
 shim headers (`referees/nba/`, GPL-3.0-or-later) left the tree: a GPL tool is kept outside
 an MIT repository (owner's ruling 4 of 2026-11-20). `scripts/build_referees.py` builds it
-from the directory named by `ARM7TDMI_GPL_TOOLS` (holding `nba/`), and skips it when that
-is unset. `tests/hw/thumb_undefined/run_referees.py` finds gba-python's drivers through
+from `$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba/` (`EMU_TOOLS_GPL` names a checkout of
+emu-tools-gpl; until 2026-11-24 the folder was named by `ARM7TDMI_GPL_TOOLS`), and skips it
+when that is unset. `tests/hw/thumb_undefined/run_referees.py` finds gba-python's drivers through
 `GBA_PYTHON_ROOT` and the BIOS through `NO_INTRO_DIR`. Commit hashes cited in these
 documents (`0c6c2fe`, `4d8d2ab`, `a03136b`, `51bb589` and the others) refer to the removed
 history, which is kept privately as the record of what was removed.

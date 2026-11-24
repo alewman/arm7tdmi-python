@@ -65,7 +65,7 @@
    "/README.md"
   ],
   "license": "GPL-3.0",
-  "note": "NBA master (Codeberg; the GitHub repository closed 2026-06-21 with an identical ARM core); its ARM core is the referee the NBA driver builds (a GPL tool kept outside the repository, ARM7TDMI_GPL_TOOLS; referees/README.md)"
+  "note": "NBA master (Codeberg; the GitHub repository closed 2026-06-21 with an identical ARM core); its ARM core is the referee the NBA driver builds (a GPL tool kept outside the repository, $EMU_TOOLS_GPL/tools/arm7tdmi-python/nba; referees/README.md)"
  },
  {
   "path": "reference/src/mgba",

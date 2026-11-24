@@ -14,9 +14,9 @@ and never distributed. Each keeps the licence of what it links:
 The NanoBoyAdvance referee (`nba/`: a driver linking NanoBoyAdvance's ARM core by
 fleroviux, pinned in `scripts/pinned_repos.json`, and shim headers that re-declare its
 interfaces so the core links) is GPL-3.0-or-later and so is kept outside this MIT
-repository (moved out 2026-11-22; docs/provenance.md "History reset"). Point
-`ARM7TDMI_GPL_TOOLS` at the directory holding `nba/` and `scripts/build_referees.py`
-builds it as before.
+repository (moved out 2026-11-22; docs/provenance.md "History reset"), at
+`$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba/`. Set `EMU_TOOLS_GPL` to a checkout of
+emu-tools-gpl and `scripts/build_referees.py` builds it as before.
 
 The upstream sources are fetched into `reference/src/` and are **built, never
 read**: no rule in the core was taken from NanoBoyAdvance's or mGBA's source

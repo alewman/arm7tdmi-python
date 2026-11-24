@@ -89,7 +89,7 @@ They need `git`, `curl`, `gcc` and `g++` (C++20). No sudo.
 | Script | What |
 | --- | --- |
 | `scripts/fetch_references.py` | the pinned documents, test programs and source trees |
-| `scripts/build_referees.py` | builds the NBA driver (`$ARM7TDMI_GPL_TOOLS/nba`) against the pinned NanoBoyAdvance, zayd's multiply model, and `referees/mgba/` (mGBA's disassembler) |
+| `scripts/build_referees.py` | builds the NBA driver (`$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba`) against the pinned NanoBoyAdvance, zayd's multiply model, and `referees/mgba/` (mGBA's disassembler) |
 | `scripts/referee_sst.py` | runs the referee over every corpus file: state and bus agreement, I-cycle histograms |
 | `scripts/sst_census.py` | measures the corpus: cases, ARM/Thumb, transactions, unaligned accesses, mode changes, refills |
 | `scripts/multiply_model.py` | runs zayd's hardware-fuzzed multiply model on every corpus multiply: results, carry, `m` |
@@ -102,7 +102,7 @@ is zaydlang's (zlib, notice kept in the file and in `NOTICE`). The fetched
 material keeps its own terms, recorded per entry in the pin lists. The tools in
 `referees/` link mGBA (MPL-2.0) and zaydlang's model (Zlib) and keep those
 licences; the NBA referee's driver links NanoBoyAdvance (GPL-3.0-or-later) and
-is kept outside this repository (`ARM7TDMI_GPL_TOOLS`). All are built locally
+is kept outside this repository (`$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba`). All are built locally
 and never distributed (`referees/README.md`). `tests/hw/thumb_undefined/` builds its ROM with the
 cartridge header logo copied from a cartridge image you supply; the logo is
 not in this repository.

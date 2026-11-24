@@ -7,8 +7,9 @@
   SingleStepTests case at a time by ``nba/nba_sst.cc``. It records every bus
   cycle NBA makes, internal ones included, which the corpus does not. The
   driver and the shim headers are a GPL tool kept outside this repository
-  (referees/README.md): set ``ARM7TDMI_GPL_TOOLS`` to the directory holding
-  ``nba/``; without it this referee is skipped and the others are built.
+  (referees/README.md), at its documented path ``$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba/``
+  (``EMU_TOOLS_GPL`` names a checkout of emu-tools-gpl); without it this referee
+  is skipped and the others are built.
 - ``reference/build/mul_model.so``: zayd's Booth-multiplier model
   (``multiplication-algorithm``) behind ``referees/multiply/mul_model.c``, for
   ``scripts/multiply_model.py``.
@@ -36,15 +37,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NBA = ROOT / "reference" / "src" / "NanoBoyAdvance" / "src" / "nba"
 BUILD = ROOT / "reference" / "build"
-# The NBA driver is a GPL tool kept outside the repository (referees/README.md).
-GPL_TOOLS = os.environ.get("ARM7TDMI_GPL_TOOLS")
+# The NBA driver is a GPL tool kept outside the repository (referees/README.md), at a
+# fixed path under the emu-tools-gpl checkout that EMU_TOOLS_GPL names.
+NBA_DRIVER = Path("tools") / "arm7tdmi-python" / "nba"
 
 
 def build_nba() -> int:
-    driver = Path(GPL_TOOLS) / "nba" if GPL_TOOLS else None
+    root = os.environ.get("EMU_TOOLS_GPL")
+    driver = Path(root) / NBA_DRIVER if root else None
     if driver is None or not (driver / "nba_sst.cc").exists():
         print(
-            "skipping nba_sst: set ARM7TDMI_GPL_TOOLS to the directory holding nba/",
+            f"skipping nba_sst: set EMU_TOOLS_GPL (the driver is $EMU_TOOLS_GPL/{NBA_DRIVER}/)",
             file=sys.stderr,
         )
         return 0
