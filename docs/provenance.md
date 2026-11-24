@@ -145,3 +145,20 @@ when that is unset. `tests/hw/thumb_undefined/run_referees.py` finds gba-python'
 `GBA_PYTHON_ROOT` and the BIOS through `NO_INTRO_DIR`. Commit hashes cited in these
 documents (`0c6c2fe`, `4d8d2ab`, `a03136b`, `51bb589` and the others) refer to the removed
 history, which is kept privately as the record of what was removed.
+
+## Closed-box sources reviewed (2026-11-24)
+
+Aubrey's rule of 2026-11-24: an MIT repository does not download or keep the source of
+anything the family's `sources.md` marks closed box only, unless it is built into a program
+that has no shipped build. Both closed-box pins here are of that kind and stay, never
+opened, with the question of moving them to emu-tools-gpl left to Aubrey:
+
+- NanoBoyAdvance (https://codeberg.org/nba-emu/NanoBoyAdvance @ `e8482c1efc6c`, GPL-3.0):
+  its ARM core is compiled into the NBA referee (driver in
+  `$EMU_TOOLS_GPL/tools/arm7tdmi-python/nba/`); no shipped build of the core alone exists.
+- mGBA (https://github.com/mgba-emu/mgba @ `fd9dc5c2cbf2`, MPL-2.0): its decoder is compiled
+  into `referees/mgba/`, an MPL-2.0 tool inside this repository; no shipped build exists.
+  Whether that tool should move to emu-tools-gpl is the same open question.
+
+No passage quoting their internals was found outside this file's own records (mGBA's `ill`
+in docs/disassembly.md is its printed output, OBSERVED).
