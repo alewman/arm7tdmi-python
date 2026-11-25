@@ -363,7 +363,17 @@ class CoreMixin:
             self.r[15] = (self.r[15] + 4) & MASK32
 
     def _execute_thumb(self) -> None:
-        op = self.pipeline[0]
+        # Bits 15:0 of what the decode stage holds. A Thumb fetch only ever brings 16 bits,
+        # so this changes nothing until an MSR sets T and leaves the two ARM words it
+        # prefetched in the pipeline (U16), which software must never do (DS 3.8, DS 4.6:
+        # "the processor will enter an unpredictable state"; TRM 2.7.2: "Never use an MSR
+        # instruction to force a change to the state of the T bit"). HYPOTHESIS (U16):
+        # each such word is decoded as the halfword a Thumb fetch at its address would
+        # have taken from the bus: the word was fetched at A[1:0] = 00, and a halfword
+        # read there takes D[15:0] when BIGEND = 0 (TRM table 3-7; the GBA is
+        # little-endian), so bits 15:0. A GBA test ROM that runs such an MSR and reports
+        # which instructions execute would settle it.
+        op = self.pipeline[0] & 0xFFFF
         self.r[15] &= ~1
         self.pipeline[0] = self.pipeline[1]
         self.pipeline[1] = self._fetch(self.r[15], 16, self.next_fetch_seq)

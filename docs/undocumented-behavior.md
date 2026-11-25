@@ -169,6 +169,25 @@ next fetch is then a halfword at PC (OBSERVED: 2,386 corpus cases change T
 through `arm_msr_reg`; "must never" per the DS). Reserved bits 27–8 keep what
 MSR writes (OBSERVED: corpus); the silicon is untested here.
 
+*Still open: what executes after an MSR that sets T.* MSR does not refill, so the
+pipeline still holds the two ARM words prefetched at the MSR's address + 4 and + 8,
+and the next two Thumb steps decode them. ARM's documents only forbid it: "the
+software must never change the state of the T bit in the CPSR. If this happens, the
+processor will enter an unpredictable state" (DS 3.8, again in DS 4.6), "Never use an
+MSR instruction to force a change to the state of the T bit in the CPSR" (TRM 2.7.2,
+Caution). The corpus judges only the MSR itself, one instruction per case. Until
+2026-11-25 the core raised `IndexError` on the next step (a 32-bit word indexing the
+Thumb table; found by arm7tdmi-rust's rung 5). **Build (HYPOTHESIS):** the Thumb
+decoder takes bits 15:0 of each held word, the halfword a Thumb fetch at that word's
+address would have taken from the bus: ARM fetches are at A[1:0] = 00, and a halfword
+read there takes D[15:0] with BIGEND = 0 (TRM 3.6.4, table 3-7; the GBA is
+little-endian). So after `MSR` at *a*: the low halfwords of the words at *a* + 4 and
+*a* + 8, then halfword fetches from R15 = *a* + 12 on, as the corpus shows
+(`tests/test_msr_thumb.py`). Other readings that would also not crash: the high
+halfword, or a refill at the MSR's PC + 4. A GBA test ROM that sets T with MSR in
+front of distinguishable halfwords and reports which ran (on hardware) would settle
+it.
+
 **U17. CP14 exists.** The ARM7TDMI has an internal coprocessor 14 for the debug
 communications channel (DOC: TRM 4.6, "The internal coprocessor, CP14, can
 still be used"). On the GBA, `MRC p14` and `MCR p14` **do not trap** (TEST
@@ -321,6 +340,8 @@ at rung 5.
   User bank, U9's Rs = R15, U12, U13's P forms and User-mode SPSR, U15's
   invalid modes, U16's `s`/`x` fields, T and reserved bits, U17's CDP/LDC/STC
   to CP14, U19's NV, U20, U21, C2–C4, C9, C10.
+- Resting on a HYPOTHESIS alone (no evidence of any tier): U16's decode of the
+  ARM words an MSR that sets T leaves in the pipeline (bits 15:0, 2026-11-25).
 - The corpus stores every bank whatever the mode (validation.md "The
   corpus's state layout"), so mode switches are fully judged; but each case
   is one instruction, so nothing that spans instructions (U7's glitch, U14,

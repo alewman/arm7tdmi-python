@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
+**2026-11-25: U16, an MSR that sets T no longer crashes the next step** (arm7tdmi-rust's
+rung 5 found it). The two ARM words the MSR left in the pipeline are decoded as their bits
+15:0, a HYPOTHESIS (docs/undocumented-behavior.md U16; ARM's documents only forbid such an
+MSR); U16 stays open. `_core.py` `_execute_thumb` masks the decoded word, which changes
+nothing when the pipeline holds Thumb halfwords. Test `tests/test_msr_thumb.py` (2 tests).
+PyPy 7.3.20: `pytest` 509 passed (507 + 2; slow included, the 15 ROMs among them);
+`scripts/sst_gate.py` 2,192,923 of 2,192,923, excluded C2 5,578, C6 1,499, C7 50,000,
+overridden C6 1 (unchanged: each corpus case is one instruction, so none reaches the
+step after such an MSR).
+
 **2026-11-23: U14 corrected on gba-python's board.** Setting I or F still acts one
 instruction late, but clearing it now acts at once: with Nintendo's BIOS, alyosha-tas
 `irq/IRQ_sub` and `irq/IRQ_sub_slow` (hardware-captured) pass only this way, and `psr`
