@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Score the NBA referee against every SingleStepTests ARM7TDMI file.
 
-For each file it runs ``reference/build/nba_sst`` and prints the cases where
+For each file it runs ``$EMU_TOOLS_GPL/tools/nanoboyadvance/build/arm7tdmi-sst/nba_sst`` and prints the cases where
 NBA's final state agrees, where its bus sequence agrees (kind, size, address,
 write data, N/S and code bits, in order; internal cycles are not in the corpus
 and are left out of the comparison), and the histogram of internal cycles NBA
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -30,7 +31,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "reference" / "src" / "SingleStepTests-ARM7TDMI" / "v1"
-REFEREE = ROOT / "reference" / "build" / "nba_sst"
+#: NBA's ARM7TDMI referee, built by emu-tools-gpl's nanoboyadvance tool (since 2026-11-25;
+#: reference/build/nba_sst before), at its documented path under EMU_TOOLS_GPL.
+REFEREE = Path(os.environ.get("EMU_TOOLS_GPL", "$EMU_TOOLS_GPL")) / (
+    "tools/nanoboyadvance/build/arm7tdmi-sst/nba_sst"
+)
 
 
 def run(path: Path, dump: int = 0) -> dict:
@@ -89,8 +94,9 @@ def main() -> int:
     parser.add_argument("--classify", action="store_true", help="count disagreements by class")
     args = parser.parse_args()
     if not REFEREE.exists():
-        print("no referee; run scripts/build_referees.py", file=sys.stderr)
-        return 1
+        print(f"no referee at {REFEREE}: set EMU_TOOLS_GPL, then run scripts/build_referees.py",
+              file=sys.stderr)  # fmt: skip
+        return 3
     if args.dump:
         run(CORPUS / f"{args.dump[0]}.json.bin", int(args.dump[1]))
         return 0

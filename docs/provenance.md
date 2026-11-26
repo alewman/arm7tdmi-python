@@ -162,3 +162,20 @@ opened, with the question of moving them to emu-tools-gpl left to Aubrey:
 
 No passage quoting their internals was found outside this file's own records (mGBA's `ill`
 in docs/disassembly.md is its printed output, OBSERVED).
+
+## NanoBoyAdvance's build moved to emu-tools-gpl (2026-11-25)
+
+Aubrey's answer to the question above (decisions page T3): NanoBoyAdvance's pin and the NBA
+referee's build moved to emu-tools-gpl's `tools/nanoboyadvance` (nanoboyadvance-drivers 0.1.0,
+GPL-3.0-or-later: `build.py --machine arm7tdmi-sst`, the same pin `e8482c1`, the same
+`g++ -std=c++20 -O2` compile of the same driver and shim headers, which moved there from
+`tools/arm7tdmi-python/nba/`). `scripts/build_referees.py` runs that build as a program;
+`scripts/referee_sst.py` and `scripts/referee_icycles.py` run
+`$EMU_TOOLS_GPL/tools/nanoboyadvance/build/arm7tdmi-sst/nba_sst` (exit status 3 without it), and
+`tests/hw/thumb_undefined/run_referees.py` runs gba-python's NBA driver from the same tool
+(`build/gba/nba_driver`). The pin left `scripts/pinned_repos.json`. Moved unopened to a backup
+outside the repository (not deleted): `reference/src/NanoBoyAdvance` and `reference/build/nba_sst`
+(sha1 `c3f85ff2`). Identity check, 2026-11-25: the old and new referees on three corpus files
+(`arm_bx`, `arm_data_proc_immediate`, `thumb_add_sub`, 50,000 cases each) print the same
+agreement JSON, and with `--seq 3000` the same cycle sequences, byte for byte (OBSERVED). mGBA
+(the disassembler under `referees/mgba/`) is still here.

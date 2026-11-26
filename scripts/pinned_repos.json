@@ -54,20 +54,6 @@
   "note": "mGBA's hardware-captured test suite source (carry, multiply-long, shifter are CPU tests); needs devkitARM to build"
  },
  {
-  "path": "reference/src/NanoBoyAdvance",
-  "url": "https://codeberg.org/nba-emu/NanoBoyAdvance",
-  "rev": "e8482c1efc6cde3f553e8170a51abea71cee426e",
-  "date": "2026-07-26T15:48:36+02:00",
-  "sparse": [
-   "/src/nba/src/arm/",
-   "/src/nba/include/",
-   "/LICENSE",
-   "/README.md"
-  ],
-  "license": "GPL-3.0",
-  "note": "NBA master (Codeberg; the GitHub repository closed 2026-06-21 with an identical ARM core); its ARM core is the referee the NBA driver builds (a GPL tool kept outside the repository, $EMU_TOOLS_GPL/tools/arm7tdmi-python/nba; referees/README.md)"
- },
- {
   "path": "reference/src/mgba",
   "url": "https://github.com/mgba-emu/mgba",
   "rev": "fd9dc5c2cbf234365068855851107e762fc6211b",

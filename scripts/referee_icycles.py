@@ -3,7 +3,7 @@
 """Rung 1's second half: the core's internal cycles against the NBA referee's, case by case.
 
 The corpus records only reads and writes. NanoBoyAdvance's ARM core, built as a referee
-(``reference/build/nba_sst``, scripts/build_referees.py) and run as a closed box, reports every I
+(``$EMU_TOOLS_GPL/tools/nanoboyadvance/build/arm7tdmi-sst/nba_sst``, scripts/build_referees.py) and run as a closed box, reports every I
 cycle through the referee's bus shim, so its full sequence shows where the I cycles fall. This compares, for every corpus case the gate
 does not exclude, the core's sequence of cycle kinds (code read, data read, write, internal)
 with NBA's. NBA is an emulator: a detector, and where the core follows the TRM against it the
@@ -43,7 +43,11 @@ from tests.sst_runner import (  # noqa: E402
     writes_back_r15,
 )
 
-REFEREE = ROOT / "reference" / "build" / "nba_sst"
+#: NBA's ARM7TDMI referee, built by emu-tools-gpl's nanoboyadvance tool (since 2026-11-25;
+#: reference/build/nba_sst before), at its documented path under EMU_TOOLS_GPL.
+REFEREE = Path(os.environ.get("EMU_TOOLS_GPL", "$EMU_TOOLS_GPL")) / (
+    "tools/nanoboyadvance/build/arm7tdmi-sst/nba_sst"
+)
 KIND = {0: "C", 1: "R", 2: "W"}
 
 
@@ -115,8 +119,9 @@ def main() -> int:
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
     args = parser.parse_args()
     if not REFEREE.exists():
-        print("no referee; run scripts/build_referees.py", file=sys.stderr)
-        return 1
+        print(f"no referee at {REFEREE}: set EMU_TOOLS_GPL, then run scripts/build_referees.py",
+              file=sys.stderr)  # fmt: skip
+        return 3
     paths = [CORPUS / f"{n}.json.bin" for n in args.files] if args.files else corpus_files()
     total: Counter = Counter()
     with ProcessPoolExecutor(args.jobs) as pool:
