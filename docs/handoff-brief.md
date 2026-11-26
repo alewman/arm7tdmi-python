@@ -56,7 +56,7 @@ The user's rules that bind this work:
    core does not own.
 3. `docs/timing.md`: every instruction class as a sequence of N, S, I cycles
    with address and width, converted from the TRM's tables.
-4. `docs/undocumented-behavior.md`: items U1–U20, contradictions C1–C10.
+4. `docs/undocumented-behavior.md`: items U1–U21, contradictions C1–C11.
 5. `docs/validation.md`: every oracle with tier and pin; what ran here; the
    rungs.
 6. `/data/emu/sm83-python/docs/handoff-brief.md` and
@@ -145,8 +145,12 @@ cycles = cpu.step()   # cycles == number of callbacks made
   the end of the previous instruction (TRM 2.8.4, 2.8.5: "at the end of each
   instruction"). The core does not model the input synchronizer: the board
   delays its line by however much the hardware tests show (the GBA's IRQ delay
-  is a board measurement). The I/F bits that gate the sample are the ones in
-  force at the start of the **previous** instruction (U14).
+  is a board measurement). A line is masked only if its I/F bit was set both
+  when the previous instruction **started** and when it **ended** (U14): clearing
+  I or F acts at once, setting it acts one instruction late (TEST ROM:
+  alyosha-tas `psr` judges the late set, `irq/IRQ_sub` and `IRQ_sub_slow` the
+  prompt clear, both on gba-python's board; DOC: TRM 2.8.4, the sample at the
+  end of each instruction; F follows I by analogy, HYPOTHESIS).
   An accepted IRQ or FIQ makes that `step()` the exception entry (fetch, N at
   the vector, S at vector+4: timing.md "Exceptions"), not an instruction.
 - **Halting is the board's.** The GBA's HALTCNT stops the CPU clock; the board

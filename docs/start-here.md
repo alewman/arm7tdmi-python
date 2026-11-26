@@ -57,7 +57,9 @@ reserved (ARMv4T has no Q bit at 27). MSR writes them in the CPSR and the
 SPSRs alike in the corpus (7,667 corpus cases leave reserved CPSR
 bits set); whether the silicon keeps them is U16.
 Software must not change T with MSR (DS 3.8 "the software must never change
-the state of the T bit"); what happens if it does is U16. User mode cannot
+the state of the T bit"); what happens if it does is U16, still open: the core
+decodes bits 15:0 of the two ARM words the pipeline still holds, then fetches
+halfwords from the MSR's address + 12 (HYPOTHESIS, no hardware test). User mode cannot
 change I, F, T or the mode (MSR writes only the flags there).
 
 ## The two instruction sets
