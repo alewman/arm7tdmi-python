@@ -89,7 +89,7 @@ They need `git`, `curl`, `gcc` and `g++` (C++20). No sudo.
 | Script | What |
 | --- | --- |
 | `scripts/fetch_references.py` | the pinned documents, test programs and source trees |
-| `scripts/build_referees.py` | has emu-tools-gpl build the NBA referee (`$EMU_TOOLS_GPL/tools/nanoboyadvance`, which pins NanoBoyAdvance), zayd's multiply model, and `referees/mgba/` (mGBA's disassembler) |
+| `scripts/build_referees.py` | has emu-tools-gpl build the NBA referee (`$EMU_TOOLS_GPL/tools/nanoboyadvance`, which pins NanoBoyAdvance), zayd's multiply model, and mGBA's disassembler (`$EMU_TOOLS_GPL/tools/mgba`) |
 | `scripts/referee_sst.py` | runs the referee over every corpus file: state and bus agreement, I-cycle histograms |
 | `scripts/sst_census.py` | measures the corpus: cases, ARM/Thumb, transactions, unaligned accesses, mode changes, refills |
 | `scripts/multiply_model.py` | runs zayd's hardware-fuzzed multiply model on every corpus multiply: results, carry, `m` |

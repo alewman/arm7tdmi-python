@@ -14,9 +14,13 @@
 - ``reference/build/mul_model.so``: zayd's Booth-multiplier model
   (``multiplication-algorithm``) behind ``referees/multiply/mul_model.c``, for
   ``scripts/multiply_model.py``.
-- ``reference/build/mgba_disasm``: mGBA's ARM and Thumb disassembler (the pinned
-  tree's ``src/arm/decoder*.c``) behind ``referees/mgba/mgba_disasm.c``, for
-  ``scripts/disasm_judge.py``.
+- ``mgba_disasm``: mGBA's ARM and Thumb disassembler (``src/arm/decoder*.c`` at
+  ``fd9dc5c``) behind our MPL-2.0 ``mgba_disasm.c``, for ``scripts/disasm_judge.py``. Since
+  2026-11-25 (decisions page T3) the driver, mGBA's source and the build are outside this
+  repository, in emu-tools-gpl's mgba tool: this runs
+  ``$EMU_TOOLS_GPL/tools/mgba/build.py --machine arm-disasm`` as a program, and the
+  disassembler lands at ``$EMU_TOOLS_GPL/tools/mgba/build/arm-disasm/mgba_disasm``;
+  without ``EMU_TOOLS_GPL`` it is skipped.
 
 Needs ``g++`` with C++20 (GCC 11 or newer) and ``gcc``. Takes about 20 seconds.
 
@@ -40,6 +44,7 @@ BUILD = ROOT / "reference" / "build"
 # The NBA referee is a GPL tool built outside the repository (referees/README.md), at a
 # fixed path under the emu-tools-gpl checkout that EMU_TOOLS_GPL names.
 NBA_BUILD = Path("tools") / "nanoboyadvance" / "build.py"
+MGBA_BUILD = Path("tools") / "mgba" / "build.py"
 
 
 def build_nba() -> int:
@@ -79,33 +84,16 @@ def build_multiply() -> int:
 
 
 def build_mgba_disasm() -> int:
-    mgba = ROOT / "reference" / "src" / "mgba"
-    if not (mgba / "src" / "arm" / "decoder.c").exists():
-        print("mgba is not fetched", file=sys.stderr)
-        return 1
-    BUILD.mkdir(parents=True, exist_ok=True)
-    command = [
-        "gcc",
-        "-O1",
-        "-std=gnu11",
-        "-DENABLE_DEBUGGERS",
-        "-DHAVE_STRLCPY",  # glibc 2.38+ has strlcpy; mgba-util's own drags in its text codecs
-        f"-I{ROOT / 'referees' / 'mgba' / 'shim'}",
-        f"-I{mgba / 'include'}",
-        f"-I{mgba / 'src'}",
-        str(ROOT / "referees" / "mgba" / "mgba_disasm.c"),
-        *(
-            str(mgba / "src" / "arm" / name)
-            for name in ("decoder.c", "decoder-arm.c", "decoder-thumb.c")
-        ),
-        "-o",
-        str(BUILD / "mgba_disasm"),
-    ]
-    print(" ".join(command))
-    result = subprocess.run(command, check=False)
-    if result.returncode == 0:
-        print(f"built {(BUILD / 'mgba_disasm').relative_to(ROOT)}")
-    return result.returncode
+    root = os.environ.get("EMU_TOOLS_GPL")
+    script = Path(root) / MGBA_BUILD if root else None
+    if script is None or not script.exists():
+        print(
+            f"skipping mgba_disasm: set EMU_TOOLS_GPL (its build is $EMU_TOOLS_GPL/{MGBA_BUILD})",
+            file=sys.stderr,
+        )
+        return 0
+    command = [sys.executable, "-I", str(script), "--machine", "arm-disasm"]
+    return subprocess.run(command, check=False).returncode
 
 
 def main() -> int:

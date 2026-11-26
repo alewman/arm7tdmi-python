@@ -10,8 +10,9 @@ disassembler shares; what this script finds is text that a second reader would n
 The **round trip** is the one check with a pass/fail answer: our text for a standard
 encoding, given to an assembler, must give back the same bits.
 
-- mGBA: the pinned tree's ``src/arm/decoder*.c`` behind ``referees/mgba/mgba_disasm.c``
-  (``reference/build/mgba_disasm``, built by ``scripts/build_referees.py``).
+- mGBA: its ``src/arm/decoder*.c`` behind an MPL-2.0 driver, built outside this repository by
+  emu-tools-gpl's mgba tool (``$EMU_TOOLS_GPL/tools/mgba/build/arm-disasm/mgba_disasm``, since 2026-11-25;
+  ``scripts/build_referees.py`` has it built).
 - MAME: ``unidasm -arch arm7`` / ``arm7thumb``, MAME 0.285 (the pinned tree's version; the
   Debian ``mame-tools`` package provides the binary).
 - GNU binutils: ``arm-none-eabi-objdump -m armv4t`` and ``arm-none-eabi-as`` from the Arm
@@ -29,7 +30,7 @@ that are not standard ARMv4T (undefined, nonstandard, NV, LDRD/STRD, lone BL hal
 reserved Thumb forms, unpredictable ones); a standard encoding that does not come back exact
 must match a named class, or it fails the run too.
 
-    python scripts/build_referees.py      # builds reference/build/mgba_disasm
+    python scripts/build_referees.py      # has emu-tools-gpl build mgba_disasm
     python scripts/disasm_judge.py        # every tool, both states
     python scripts/disasm_judge.py --tool mgba --state thumb --examples 5
     python scripts/disasm_judge.py --tool gas --binutils /path/to/arm-none-eabi/bin
@@ -39,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import os
 import random
 import re
 import shutil
@@ -60,7 +62,9 @@ from arm7tdmi_python.disasm import (  # noqa: E402
     disassemble_thumb,
 )
 
-MGBA = ROOT / "reference" / "build" / "mgba_disasm"
+MGBA = Path(os.environ.get("EMU_TOOLS_GPL", "$EMU_TOOLS_GPL")) / (
+    "tools/mgba/build/arm-disasm/mgba_disasm"
+)
 # gba-python pins the Arm GNU Toolchain; the core reads it in place rather than pinning a copy
 BINUTILS = (
     ROOT.parent / "gba-python/reference/tools/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin"
@@ -773,7 +777,7 @@ def _mame(words: list[int], thumb: bool) -> list[str]:
 
 def _mgba(words: list[int], thumb: bool) -> list[str]:
     if not MGBA.exists():
-        raise SystemExit(f"{MGBA.relative_to(ROOT)} is missing: run scripts/build_referees.py")
+        raise SystemExit(f"{MGBA} is missing: set EMU_TOOLS_GPL, run scripts/build_referees.py")
     step = 2 if thumb else 4
     request = "".join(f"{'T' if thumb else 'A'} {w:x} {step * i:x}\n" for i, w in enumerate(words))
     out = subprocess.run(
@@ -840,7 +844,7 @@ def judge_bl_pairs() -> int:
     pairs = [(0xF000 | hi, 0xF800 | rng.getrandbits(11)) for hi in range(0x800) for _ in range(16)]
     request = "".join(f"P {a:x} {b:x} {4 * i:x}\n" for i, (a, b) in enumerate(pairs))
     if not MGBA.exists():
-        raise SystemExit(f"{MGBA.relative_to(ROOT)} is missing: run scripts/build_referees.py")
+        raise SystemExit(f"{MGBA} is missing: set EMU_TOOLS_GPL, run scripts/build_referees.py")
     out = subprocess.run([str(MGBA)], input=request, capture_output=True, text=True, check=True)
     wrong = []
     for i, ((a, b), theirs) in enumerate(zip(pairs, out.stdout.splitlines(), strict=True)):

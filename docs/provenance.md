@@ -179,3 +179,19 @@ outside the repository (not deleted): `reference/src/NanoBoyAdvance` and `refere
 (`arm_bx`, `arm_data_proc_immediate`, `thumb_add_sub`, 50,000 cases each) print the same
 agreement JSON, and with `--seq 3000` the same cycle sequences, byte for byte (OBSERVED). mGBA
 (the disassembler under `referees/mgba/`) is still here.
+
+## mGBA's disassembler moved to emu-tools-gpl (2026-11-25)
+
+Decisions page T3: mGBA's pin (`fd9dc5c`, MPL-2.0) and the `referees/mgba/` tool (our MPL-2.0
+`mgba_disasm.c` and its stand-in header) moved to emu-tools-gpl's `tools/mgba` (mgba-tools 0.1.0:
+`build.py --machine arm-disasm`, the same pin and the same `gcc -O1 -std=gnu11
+-DENABLE_DEBUGGERS -DHAVE_STRLCPY` compile). `referees/mgba/` left the tree (its files are that
+tool's `mgba_disasm/`); `scripts/build_referees.py` runs the tool's build as a program;
+`scripts/disasm_judge.py` runs `$EMU_TOOLS_GPL/tools/mgba/build/arm-disasm/mgba_disasm`, and
+`tests/hw/thumb_undefined/run_referees.py` the same tool's `build/gba/mgba_driver` (gba-python's
+build before). The pin left `scripts/pinned_repos.json`. Moved unopened to a backup outside the
+repository (not deleted): `reference/src/mgba` and `reference/build/mgba_disasm` (sha1
+`c383ba98`). Identity check, 2026-11-25: the old and new disassemblers on 44,000 requests of our
+own (20,000 random ARM words, 20,000 random Thumb halfwords, 4,000 BL pairs) print the same
+44,000 lines (sha1 `4ae6ac4c`), and `scripts/disasm_judge.py --tool mgba` prints the same report
+before and after, "no unexplained differences" (OBSERVED). No closed-box build is left here.

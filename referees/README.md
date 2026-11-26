@@ -8,7 +8,6 @@ and never distributed. Each keeps the licence of what it links:
 
 | Directory | Links | Licence of the tool |
 | --- | --- | --- |
-| `mgba/` | mGBA's ARM and Thumb decoder (Jeffrey Pfau) | MPL-2.0 (file-level copyleft) |
 | `multiply/` | zaydlang's `multiplication-algorithm` | Zlib |
 
 The NanoBoyAdvance referee (a driver linking NanoBoyAdvance's ARM core by fleroviux, and
@@ -19,7 +18,12 @@ nanoboyadvance tool pins NBA (`e8482c1`) and builds the referee at
 `$EMU_TOOLS_GPL/tools/nanoboyadvance/build/arm7tdmi-sst/nba_sst`. Set `EMU_TOOLS_GPL` to a
 checkout of emu-tools-gpl and `scripts/build_referees.py` has the tool build it.
 
-The upstream sources are fetched into `reference/src/` and are **built, never
-read**: no rule in the core was taken from NanoBoyAdvance's or mGBA's source
+mGBA's disassembler driver (`mgba/`, MPL-2.0, linking mGBA's ARM and Thumb decoder by Jeffrey
+Pfau) left this repository on 2026-11-25 with mGBA's source and build: it is emu-tools-gpl's
+mgba tool, `$EMU_TOOLS_GPL/tools/mgba/build/arm-disasm/mgba_disasm`, which
+`scripts/build_referees.py` has built.
+
+The upstream sources are fetched (now only zaydlang's, into `reference/src/`) and are **built,
+never read**: no rule in the core was taken from NanoBoyAdvance's or mGBA's source
 (the family charter, "Licences and provenance"; docs/provenance.md). Results
 measured with these tools are tagged OBSERVED in the core and its documents.

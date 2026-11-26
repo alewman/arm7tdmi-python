@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MIT
 """Run thumb_undefined.gba on gba-python's referee drivers and decode the SRAM.
 
-The drivers are headless: mGBA's is built by gba-python's scripts/build_referees.py, in
-the gba-python checkout named by GBA_PYTHON_ROOT (default: beside this repository);
-NanoBoyAdvance 1.8.3's, since 2026-11-25, by emu-tools-gpl's nanoboyadvance tool
-(``build.py --machine gba``), at its documented path under EMU_TOOLS_GPL. The retail BIOS is read in
+The drivers are headless, and since 2026-11-25 both are built by emu-tools-gpl (mGBA's by
+its mgba tool, ``build.py --machine gba``; NanoBoyAdvance 1.8.3's by its nanoboyadvance tool,
+``build.py --machine gba``), at their documented paths under EMU_TOOLS_GPL. (mGBA's was
+built in a gba-python checkout beside this repository before.) The retail BIOS is read in
 place from the No-Intro zip under NO_INTRO_DIR (unpacked to a temporary file
 only, never kept); pass --bios to use another dump. Each run saves the last
 frame next to this file as referee-<emu>.png.
@@ -27,9 +27,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROM = HERE / "thumb_undefined.gba"
-GBA = Path(os.environ.get("GBA_PYTHON_ROOT", HERE.parents[3] / "gba-python"))
 DRIVERS = {
-    "mgba": GBA / "reference/build/mgba/mgba_driver",
+    "mgba": Path(os.environ.get("EMU_TOOLS_GPL", "$EMU_TOOLS_GPL"))
+    / "tools/mgba/build/gba/mgba_driver",
     "nba": Path(os.environ.get("EMU_TOOLS_GPL", "$EMU_TOOLS_GPL"))
     / "tools/nanoboyadvance/build/gba/nba_driver",
 }

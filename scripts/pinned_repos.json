@@ -54,19 +54,6 @@
   "note": "mGBA's hardware-captured test suite source (carry, multiply-long, shifter are CPU tests); needs devkitARM to build"
  },
  {
-  "path": "reference/src/mgba",
-  "url": "https://github.com/mgba-emu/mgba",
-  "rev": "fd9dc5c2cbf234365068855851107e762fc6211b",
-  "date": "2026-10-18T18:59:39-07:00",
-  "sparse": [
-   "/src/arm/",
-   "/include/mgba/internal/arm/",
-   "/LICENSE"
-  ],
-  "license": "MPL-2.0",
-  "note": "mGBA's ARM core (detector)"
- },
- {
   "path": "reference/src/ares",
   "url": "https://github.com/ares-emulator/ares",
   "rev": "9408cb43d4948fc3ea6e152a307a34348df3fe04",

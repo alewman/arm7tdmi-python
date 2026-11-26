@@ -109,7 +109,9 @@ judges are the data sheet and the core's tables. They are **detectors** for
 text a second reader would not write. The detectors are:
 
 - **mGBA** (MPL-2.0, closed box): the pinned tree's decoder built behind
-  `referees/mgba/mgba_disasm.c` (`python scripts/build_referees.py` builds it);
+  an MPL-2.0 driver kept and built outside this repository since 2026-11-25
+(`$EMU_TOOLS_GPL/tools/mgba/build/arm-disasm/mgba_disasm`; `python scripts/build_referees.py` has
+it built);
   its output is compared, its source is not read.
 - **MAME**: `unidasm -arch arm7` / `arm7thumb` from MAME 0.285, the version of
   the pinned tree. The binary comes from Debian's `mame-tools`.
