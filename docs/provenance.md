@@ -48,7 +48,7 @@ functions (`ARM_BlockDataTransfer`, `GetSPSR`, `ReloadPipeline*`,
 | `referees/nba/nba_sst.cc`, `referees/nba/shim/*` | own driver linking NBA's ARM core; the shim headers re-declare NBA's `Bus`, `Scheduler`, `SaveState` interfaces (enum values, method signatures) | NBA GPL-3.0 | cite: a GPL-3.0 tool (charter rule 6, README line 95 says so); give the shim headers and driver a `GPL-3.0-or-later` SPDX header crediting NanoBoyAdvance |
 | `referees/mgba/*` | own driver around mGBA's decoder; one re-declared prototype | MPL-2.0 | clean (driver is own; built locally) |
 | `referees/multiply/mul_model.c`, `scripts/multiply_model.py` | own wrapper around zayd's `impl.h` (zlib) | zlib | clean |
-| `tests/hw/thumb_undefined/` | own test ROM; `build.py` holds and the committed `thumb_undefined.gba` contains the 156-byte Nintendo logo at 0x04-0x9F, as gbafix inserts | Nintendo artwork | **unclear (policy, charter rule 9)**: the logo is required for a GBA to boot the ROM and is universal homebrew practice, but it is console-maker artwork. Aubrey decides whether it may be committed, or whether `build.py` should read it from the player's BIOS or a cartridge at build time. |
+| `tests/hw/thumb_undefined/` | own test ROM; `build.py` holds and the committed `thumb_undefined.gba` contains the 156-byte Nintendo logo at 0x04-0x9F, as gbafix inserts | Nintendo artwork | ~~unclear (policy, charter rule 9)~~ **resolved**: the logo left `build.py` and the built `.gba` left the tree in Wave 2 (2026-11-19); the build copies it from a cartridge image the player supplies (`--logo-from` / `GBA_LOGO_FROM`), and the history that held it was reset on 2026-11-22 (`a99130a`). See the Wave 2 table and "History reset" below. |
 | `docs/undocumented-behavior.md`, `docs/timing.md` | name NBA functions and describe its code paths (`mask_irq` latched before executing, writes back "after the first transfer", reads "with width 8") as evidence | GPL-3.0 | **rewrite (docs)**: keep the closed-box comparison results (NBA run as referee, corpus counts) and hardware-ROM evidence; drop descriptions of NBA's code. |
 | `scripts/pinned_repos.json` | records zayd's `multiplication-algorithm` licence as "none stated" | the checkout's `LICENSE` is zlib | cite: correct the record to zlib |
 
@@ -67,7 +67,9 @@ functions (`ARM_BlockDataTransfer`, `GetSPSR`, `ReloadPipeline*`,
 Private repository (alewman/arm7tdmi-python), branch `master` only, no tags,
 not on PyPI. Everything above has been present since the core was built
 (`0c6c2fe`, 2026-10-22; the logo ROM since `4d8d2ab`, 2026-10-22). No file was
-deleted. Nothing needs a history rewrite unless the repository goes public.
+deleted. Nothing needs a history rewrite unless the repository goes public. (As of
+2026-11-13. Since then the main line is `main`, and the history was reset to one commit,
+`a99130a`, on 2026-11-22: "History reset" below.)
 
 ## Citation-only fixes made in this audit
 
@@ -113,7 +115,7 @@ undocumented-behavior.md "Open items".
 | `docs/timing.md`, `validation.md`, `start-here.md`, `disassembly.md`, `README.md`, `handoff-brief.md` | lines describing NBA's or mGBA's code removed or re-sourced; the brief marked historical | clean |
 | `referees/nba/*` | SPDX `GPL-3.0-or-later` crediting NanoBoyAdvance; `referees/README.md`; moved out of the repository 2026-11-22 (below) | cite (a GPL tool, charter rule 6) |
 | `referees/mgba/*` | SPDX `MPL-2.0` | cite (an MPL tool) |
-| `tests/hw/thumb_undefined/` logo | the 156-byte logo removed from `build.py` (now a SHA-256 check) and the built `.gba` untracked; the build copies the logo from a cartridge image the player supplies (`--logo-from` / `GBA_LOGO_FROM`); reproducible (`fb226f92…`). History still holds both (`4d8d2ab`): a history rewrite is owed before any publication | clean going forward |
+| `tests/hw/thumb_undefined/` logo | the 156-byte logo removed from `build.py` (now a SHA-256 check) and the built `.gba` untracked; the build copies the logo from a cartridge image the player supplies (`--logo-from` / `GBA_LOGO_FROM`); reproducible (`fb226f92…`). The history that held both (`4d8d2ab`) was reset to one commit on 2026-11-22 (`a99130a`, "History reset" below) | clean |
 | `scripts/pinned_repos.json` zayd entry | licence corrected to Zlib | clean |
 
 **Behaviour that changed.** (1) The LDM^ glitch: the removed version opened

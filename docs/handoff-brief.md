@@ -46,7 +46,8 @@ The user's rules that bind this work:
 - **No dangerous-looking shell one-liners** in scripts or docs (no `rm -rf`,
   `sed -i`); keep CI minimal (PyPy only, main + PRs, cancel in progress) if
   and when a GitHub repository exists. This repository is **local git only**
-  until rung 3 passes ("Decided by the user" 6).
+  until rung 3 passes ("Decided by the user" 6). (Since done: on a private GitHub
+  remote, `alewman/arm7tdmi-python`, history reset to one commit `a99130a` on 2026-11-22.)
 
 ### Read, in this order, before writing code
 

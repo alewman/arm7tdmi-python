@@ -18,8 +18,9 @@ passes only with setting late (docs/undocumented-behavior.md U14). Unit test
 `test_irq_mask_change`; `pytest` 507 passed; `scripts/sst_gate.py` 2,192,923 of 2,192,923
 (unchanged). gba-python's mGBA-suite "Timer count-up" goes back to 936/936 (retail BIOS).
 
-**2026-11-19: rungs 0 to 4 pass after the wave-2 provenance rewrite** (local
-git only; private remote `alewman/arm7tdmi-python`, not pushed). Every piece
+**2026-11-19: rungs 0 to 4 pass after the wave-2 provenance rewrite** (then local
+git only; since 2026-11-22 on the private remote `alewman/arm7tdmi-python`, history reset
+to one commit `a99130a`). Every piece
 first written with NanoBoyAdvance's source open was removed unread and
 rewritten from permitted sources (docs/provenance.md "Wave 2").
 
@@ -38,11 +39,16 @@ alyosha-tas `psr` (U14) and `thumb/Pop_no_regs` (C11's timing).
 
 ## Next
 
-- gba-python re-pins this core to pick up the rewrite (public API unchanged).
+- Done: gba-python pins this core at `380c6ba` (gba-python `65c53aa`, 2026-12-02; every
+  judge re-run there, no count moved), and arm7tdmi-rust transcribes it (see that
+  repository's status).
+- Done: the history that held the removed code and the cartridge logo (`4d8d2ab`) was reset
+  to one commit, `a99130a`, on 2026-11-22 (docs/provenance.md "History reset").
 - Behaviours resting only on closed-box emulator measurements are listed in
   docs/undocumented-behavior.md "Open items"; there is no GBA hardware on hand.
-- The git history still holds the removed code and the cartridge logo
-  (`4d8d2ab`): rewrite it before the repository goes public.
+- The counts above are as measured at the commits named; not re-measured since `f492a9a`
+  (`322d55b`, `6235c41` and `380c6ba` changed docs and the referees' build location only, no
+  `src/` change).
 - `booth_multiply` (the zlib model) is slower than the removed carry
   functions; it runs for multiplies with S set and every Thumb MUL. A board
   heavy in Thumb MUL may notice.
