@@ -197,3 +197,11 @@ repository (not deleted): `reference/src/mgba` and `reference/build/mgba_disasm`
 own (20,000 random ARM words, 20,000 random Thumb halfwords, 4,000 BL pairs) print the same
 44,000 lines (sha1 `4ae6ac4c`), and `scripts/disasm_judge.py --tool mgba` prints the same report
 before and after, "no unexplained differences" (OBSERVED). No closed-box build is left here.
+
+## Re-hosted pin (2026-12-03)
+
+- The ARM7TDMI data sheet (DDI 0029E) was pinned from www.dwedit.org, which sources.md set
+  aside for the site's wishes on 2026-11-26. `scripts/pinned_files.json` now fetches the
+  Wayback Machine's copy (archive.org, snapshot 2026-03-20); its SHA-256 equals the earlier
+  pin (`2472a29d...`, 1,320,899 bytes), checked by one fetch on 2026-12-03. Aubrey's ruling
+  the same day: copies of such documents on other hosts are fine for facts.

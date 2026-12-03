@@ -10,12 +10,12 @@
  },
  {
   "path": "reference/docs/arm7tdmi-datasheet-DDI0029E.pdf",
-  "url": "https://www.dwedit.org/files/ARM7TDMI.pdf",
+  "url": "https://web.archive.org/web/20260320030204id_/https://www.dwedit.org/files/ARM7TDMI.pdf",
   "sha256": "2472a29d8d2f580d38d2d4975e8aaffcca033e96605d1c20325ba69b24e9f484",
   "size": 1320899,
   "kind": "document",
   "license": "ARM proprietary notice; third-party host",
-  "note": "ARM7TDMI Data Sheet, ARM DDI 0029E (August 1995): the only ARM-issued document with the full ARM and Thumb instruction set chapters (4 and 5) for this core; chapter 10 holds the same cycle tables as the TRM's chapter 6"
+  "note": "Original site www.dwedit.org (set aside for the site's wishes, 2026-11-26); fetched from the Wayback Machine's copy (archive.org, snapshot 2026-03-20), same SHA-256 as the earlier pin (checked 2026-12-03; Aubrey's ruling that copies on other hosts are fine). ARM7TDMI Data Sheet, ARM DDI 0029E (August 1995): the only ARM-issued document with the full ARM and Thumb instruction set chapters (4 and 5) for this core; chapter 10 holds the same cycle tables as the TRM's chapter 6"
  },
  {
   "path": "reference/docs/gbatek.htm",
