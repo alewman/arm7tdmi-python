@@ -12,7 +12,7 @@ board, [gba-python](../gba-python), owns everything else: memory map,
 waitstates, the cartridge prefetch buffer, DMA, interrupts' sources, HALT.
 
 **Status (2026-11-19, updated 2026-11-25): the core is built; rungs 0 to 4 pass**
-(private GitHub remote `alewman/arm7tdmi-python`; history reset to one commit, `a99130a`,
+(public on GitHub as `alewman/arm7tdmi-python` since 2026-12-05; history reset to one commit, `a99130a`,
 on 2026-11-22). Since then U14 (clearing I or F acts at once) and U16 (a T-setting MSR) have
 changed; the latest counts and their commits are in [`docs/status.md`](docs/status.md).
 The decode tables, every bus schedule in [`docs/timing.md`](docs/timing.md), the
