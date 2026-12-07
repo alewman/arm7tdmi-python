@@ -7,9 +7,10 @@ save states, which save the CPU between two `step()` calls). `CPUState` gains `i
 U7); `restore_state` takes them as saved instead of deriving the masks from CPSR and clearing the
 glitch. Their defaults (masks set, no glitch) make the masks follow CPSR alone, exactly as before,
 so a state built without them (every SingleStepTests record) restores as it always has. Test
-`tests/test_state_latches.py` (4 tests: an MSR that sets I with the line high, saved before the
-next step, still lets the IRQ in; an LDM^ saved before its follower still ORs the banks), each
-latch's restore reverted catches it (2 of 2). PyPy 7.3.20: `pytest` 513 passed (509 + 4);
+`tests/test_state_latches.py` (5 tests: an MSR that sets I, and one that sets F (`2c8ef8b`, the
+gap arm7tdmi-rust's transcription found), with the line high, saved before the next step, still
+let the interrupt in; an LDM^ saved before its follower still ORs the banks), each latch's
+restore reverted is caught (3 of 3). PyPy 7.3.20: `pytest` 513 passed at `8c76861` (509 + 4);
 `scripts/sst_gate.py` 2,192,923 of 2,192,923, excluded C2 5,578, C6 1,499, C7 50,000, overridden
 C6 1 (unchanged). Not changed: the invalid-mode bank (`_bank[BANK_INVALID]`) is still neither
 captured nor restored (zeroed), as before; no GBA program on hand enters an invalid mode.
