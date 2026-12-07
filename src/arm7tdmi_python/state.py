@@ -7,6 +7,15 @@ in any mode: ``banks[0]`` is R8-R14 of User/System, ``banks[1]`` R8-R14_fiq, and
 (svc, abt, irq, und) use slots 5 and 6 for their R13 and R14. ``spsr`` is indexed the same way
 (slot 0 unused). ``pipeline`` is the two prefetched opcodes, oldest first; ``next_fetch_seq``
 is whether the next opcode fetch is an S cycle (the SEQ pin, merged IS included).
+
+The last three fields are latches the core keeps between instructions, for a host that saves
+the CPU between two ``step()`` calls and must continue exactly (a board's save state):
+``irq_masked`` and ``fiq_masked`` are whether I and F were set when the last instruction started
+(an IRQ is masked only if I was set then and is still set: U14), and ``glitch_next`` whether that
+instruction was an LDM^ without R15, whose follower reads banked registers OR'd with the User
+bank's (U7). Their defaults (both masks set, no glitch) make the masks follow CPSR alone, as
+:meth:`restore_state` did before they existed, so a state built without them (a SingleStepTests
+record) restores as it always has.
 """
 
 from __future__ import annotations
@@ -29,6 +38,9 @@ class CPUState:
     spsr: list[int] = field(default_factory=lambda: [0] * (BANK_COUNT - 1))
     pipeline: list[int] = field(default_factory=lambda: [0, 0])
     next_fetch_seq: bool = False
+    irq_masked: bool = True
+    fiq_masked: bool = True
+    glitch_next: bool = False
 
     @classmethod
     def from_sst(cls, words: tuple[int, ...] | list[int]) -> CPUState:

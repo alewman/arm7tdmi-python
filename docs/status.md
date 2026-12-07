@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
+**2026-12-07: `capture_state` carries the latches kept between instructions** (for gba-python's
+save states, which save the CPU between two `step()` calls). `CPUState` gains `irq_masked`,
+`fiq_masked` (I and F as the last instruction started: U14) and `glitch_next` (the LDM^ follower,
+U7); `restore_state` takes them as saved instead of deriving the masks from CPSR and clearing the
+glitch. Their defaults (masks set, no glitch) make the masks follow CPSR alone, exactly as before,
+so a state built without them (every SingleStepTests record) restores as it always has. Test
+`tests/test_state_latches.py` (4 tests: an MSR that sets I with the line high, saved before the
+next step, still lets the IRQ in; an LDM^ saved before its follower still ORs the banks), each
+latch's restore reverted catches it (2 of 2). PyPy 7.3.20: `pytest` 513 passed (509 + 4);
+`scripts/sst_gate.py` 2,192,923 of 2,192,923, excluded C2 5,578, C6 1,499, C7 50,000, overridden
+C6 1 (unchanged). Not changed: the invalid-mode bank (`_bank[BANK_INVALID]`) is still neither
+captured nor restored (zeroed), as before; no GBA program on hand enters an invalid mode.
+
 **2026-11-25: U16, an MSR that sets T no longer crashes the next step** (arm7tdmi-rust's
 rung 5 found it). The two ARM words the MSR left in the pipeline are decoded as their bits
 15:0, a HYPOTHESIS (docs/undocumented-behavior.md U16; ARM's documents only forbid such an

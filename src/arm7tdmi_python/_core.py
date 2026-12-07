@@ -256,10 +256,16 @@ class CoreMixin:
             spsr=list(self.spsr[:BANK_INVALID]),
             pipeline=list(self.pipeline),
             next_fetch_seq=self.next_fetch_seq,
+            irq_masked=self._irq_masked,
+            fiq_masked=self._fiq_masked,
+            glitch_next=self._glitch_next,
         )
 
     def restore_state(self, state: CPUState) -> None:
-        """Load a snapshot. ``registers`` win over the current mode's bank copy."""
+        """Load a snapshot. ``registers`` win over the current mode's bank copy. The latches
+        (``irq_masked``, ``fiq_masked``, ``glitch_next``) are taken as saved: with their
+        defaults the masks follow CPSR alone (an IRQ is masked only if both the latch and CPSR
+        say so, U14), so a state built without them behaves as before they existed."""
         for bank, values in enumerate(state.banks):
             self._bank[bank][:] = values
         self._bank[BANK_INVALID][:] = [0] * 7
@@ -272,10 +278,10 @@ class CoreMixin:
         self.r[:] = state.registers
         self.pipeline[:] = state.pipeline
         self.next_fetch_seq = state.next_fetch_seq
-        self._irq_masked = bool(state.cpsr & MASK_I)
-        self._fiq_masked = bool(state.cpsr & MASK_F)
+        self._irq_masked = state.irq_masked
+        self._fiq_masked = state.fiq_masked
         self._user_access = False
-        self._glitch_next = False  # the last instruction was an LDM^ without R15 (U7)
+        self._glitch_next = state.glitch_next  # the last instruction was an LDM^ without R15 (U7)
 
     # ------------------------------------------------------------------ step
 
