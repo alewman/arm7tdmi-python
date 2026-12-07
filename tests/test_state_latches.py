@@ -72,6 +72,30 @@ def test_msr_setting_i_then_save():
     assert a.cpsr & 0x1F == 0x12  # the IRQ was taken
 
 
+def test_msr_setting_f_then_save():
+    """The FIQ twin: MSR CPSR_c, #5F sets F with the FIQ line high; the FIQ is still taken
+    after it (U14), and on a fresh core loaded between the two steps too."""
+    msr = 0xE321F05F
+    start = start_state([msr, NOP])
+    straight_log: list = []
+    cpu = ARM7TDMI(*bus({}, straight_log))
+    cpu.restore_state(start)
+    cpu.step()
+    cpu.fiq = True
+    cpu.step()
+    split_log: list = []
+    first = ARM7TDMI(*bus({}, split_log))
+    first.restore_state(start)
+    first.step()
+    second = ARM7TDMI(*bus({}, split_log))
+    second.restore_state(first.capture_state())
+    second.fiq = True
+    second.step()
+    assert straight_log == split_log
+    assert second.capture_state() == cpu.capture_state()
+    assert cpu.cpsr & 0x1F == 0x11  # the FIQ was taken
+
+
 def test_captured_latches():
     msr = 0xE321F09F
     cpu = ARM7TDMI(*bus({}, []))
