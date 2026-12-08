@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
+**2026-12-07: the ARM7DI variant (request D1, docs/arm7di.md).** `ARM7DI(read, write, idle)`,
+a subclass of `ARM7TDMI` for the Dreamcast AICA's ARMv3 sound CPU: the ARMv4T-only encodings
+trap (V2, HYPOTHESIS), MUL/MLA take the ARM7DI's 1S + mI (V3, DOC: ARM7DI DS 4.6.3, 9.3), no T
+bit (V4), no CP14 (V5); the 26-bit configuration is not built (V7). Measured at `3f63018`,
+PyPy 7.3.20:
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| ARM7DI | `pytest tests/test_arm7di.py` | 196 passed (CPython 3.14: 196 passed) |
+| ARM7DI faults | `python scripts/arm7di_faults.py` | 13 of 13 caught (10 variant faults; 3 ARM7TDMI-path faults against the existing judges) |
+| 0 | `pytest tests/test_tables.py tests/test_bus_schedule.py tests/test_readability.py` | 247 passed (241 at `dade533`; the 6 added are the new handlers' readability checks); `scripts/gen_tables.py --check` clean |
+| 1 | `python scripts/sst_gate.py` | 2,192,923 of 2,192,923; excluded C2 5,578, C6 1,499, C7 50,000; overridden C6 1 (unchanged) |
+| 1 (I cycles) | `python scripts/referee_icycles.py` | agree 2,118,750; C5 74,016; C11 156 (unchanged) |
+| 2-4 | `pytest` | 716 passed, slow included (514 at `dade533`, measured 2026-12-07; the added are tests/test_arm7di.py's 196 and the 6 readability checks) |
+| 4 | `python scripts/multiply_judge.py` | 7,000,000 of 7,000,000 (unchanged) |
+| tools | `python scripts/disasm_judge.py` | no unexplained differences against mGBA (closed box), MAME, objdump, the GNU as round trip (unchanged; in a worktree pass `--binutils` to gba-python's toolchain) |
+
+No ARM7TDMI-path behaviour changed: the ARM7TDMI builds the same tables and runs the same
+methods. gba-python's pin does not move for this.
+
 **2026-12-07: `capture_state` carries the latches kept between instructions** (for gba-python's
 save states, which save the CPU between two `step()` calls). `CPUState` gains `irq_masked`,
 `fiq_masked` (I and F as the last instruction started: U14) and `glitch_next` (the LDM^ follower,

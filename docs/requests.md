@@ -7,7 +7,14 @@ will need. A request that is built keeps its text, marked with the commit that b
 
 ## D1. An ARM7DI variant for the Dreamcast's AICA (dreamcast-python; recorded 2026-12-04)
 
-**Status: open (requested; nothing built).** Recorded by work-queue task era3-11 from
+**Status: built at `3f63018` (2026-12-07, work-queue task era3-52).** The class
+`ARM7DI` (a subclass of `ARM7TDMI`, chosen over an `arch="v3"` parameter), its handlers and
+judges; docs/arm7di.md holds the definition (V1-V7) and the judges, docs/status.md the counts.
+Items 1-3 and 5 below are built; item 4 (the 26-bit configuration) is recorded as not built
+(no judge needs it, V7). Item 2's trap stays HYPOTHESIS (dreamcast-python U14). The request's
+transcription to arm7tdmi-rust is that repository's docs/requests.md R1.
+
+Recorded by work-queue task era3-11 from
 dreamcast-python's decision 5 (taken, provisional: its docs/decisions.md), which chose a
 variant of this core over a new repository. Not needed by dreamcast-python before its
 milestone M4 (sound).

@@ -38,6 +38,10 @@ cycle, internal cycles included**, each carrying the address, the width
 (8/16/32) and whether it is sequential: the GBA times every access by those,
 and the board, not the core, turns them into clocks.
 
+**ARM7DI variant (2026-12-07):** `ARM7DI(read, write, idle)` is the ARMv3 ARM7DI, the
+Dreamcast AICA's sound CPU: no Thumb, BX, long multiplies or halfword transfers, the ARM7DI's
+own multiplier timing ([`docs/arm7di.md`](docs/arm7di.md)); the ARM7TDMI is unchanged.
+
 ## Tools
 
 A disassembler, a debugger and a console, at the family's bar (z80-python,

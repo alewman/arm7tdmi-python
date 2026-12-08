@@ -205,3 +205,19 @@ before and after, "no unexplained differences" (OBSERVED). No closed-box build i
   Wayback Machine's copy (archive.org, snapshot 2026-03-20); its SHA-256 equals the earlier
   pin (`2472a29d...`, 1,320,899 bytes), checked by one fetch on 2026-12-03. Aubrey's ruling
   the same day: copies of such documents on other hosts are fine for facts.
+
+## The ARM7DI variant (2026-12-07)
+
+- Source: the ARM7DI Data Sheet, ARM DDI 0027D (December 1994), ARM copyright ("Neither the
+  whole nor any part ... may be adapted or reproduced"), published free on ARM's documentation
+  service. Pinned in `scripts/pinned_files.json` with dreamcast-python's SHA-256
+  (`f36b660a...`); the local copy was taken from dreamcast-python's verified file and
+  `scripts/fetch_references.py --verify` accepts it. Used for facts only (encodings, cycle
+  counts, the PSR format), cited by section; no text, table or figure reproduced.
+- `docs/arm7di.md`, the variant's handlers (`_arm_undefined_arm7di`, `_arm_mul_arm7di`,
+  `_arm_mla_arm7di`, `_arm_msr_arm7di`, `_arm_mrc_arm7di`, `_arm_mcr_arm7di`,
+  `arm7di_multiply_cycles`, `ARM7DI` in `cpu.py`), `scripts/gen_tables.py`'s ARM7DI rule,
+  `tests/test_arm7di.py` and `scripts/arm7di_faults.py`: own work from that data sheet and
+  this repository's ARM7TDMI path. dreamcast-python's docs/aica.md (MIT, own family) was read
+  for the request. No emulator source was opened; MAME's ARM7 and dc-arm7wrestler were not
+  used (the latter has no licence: cited only, never fetched). Verdict: clean.

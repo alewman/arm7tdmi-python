@@ -107,6 +107,33 @@ For UMULL/UMLAL only "all zero" terminates early (the TRM's wording is for
 signed operands; the DS's 4.8.3 gives the unsigned rule; zayd's model agrees,
 U11). Thumb MUL (format 4) is MUL with Thumb widths.
 
+## ARM7DI variant: multiply — ARM7DI DS 4.6.3, 9.3 (table 16), 9.17
+
+The ARM7DI variant (docs/arm7di.md V3) has its own multiplier: a 2-bit Booth's
+algorithm with early termination. Source: the ARM7DI Data Sheet (ARM DDI 0027D),
+manufacturer documentation (DOC); table 16 converted as above.
+
+| Instruction | Cycles | I cycles |
+| --- | --- | --- |
+| MUL | prev fetch pc+8, then m × I at pc+12 | m |
+| MLA | prev fetch pc+8, then m × I at pc+12 (no extra cycle) | m |
+
+next: S (merged IS). Total 1S + mI for both. `m` is set by Rs, **unsigned**:
+
+| m | Rs |
+| --- | --- |
+| 1 | 0 or 1 |
+| 2 | 2 to 7 |
+| 3 | 8 to 31 |
+| m (2 to 15) | 2^(2m-3) to 2^(2m-1) - 1 |
+| 15 | 2^27 to 2^29 - 1 |
+| 16 | 2^29 and over (every Rs with bit 31 set) |
+
+In bit lengths, `m = min(16, (bit_length(Rs) + 2) // 2)`
+(`arm7di_multiply_cycles`). Against the ARM7TDMI's 1-4: Rs = 0xFFFFFFFF is
+m = 1 there and 16 here; Rs = 0x00FFFFFF is 3 there and 13 here. The other
+ARM7DI cycle tables (DS 9.1-9.16) agree with this file's (docs/arm7di.md).
+
 ## Load register (LDR, LDRB, LDRH, LDRSB, LDRSH) — TRM table 6-9
 
 | Kind | # | Type | Address | Width | Note |

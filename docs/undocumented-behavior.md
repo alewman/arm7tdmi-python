@@ -18,6 +18,9 @@ No emulator's source was read to write these rules (docs/provenance.md,
 "Wave 2"); where a rule rests only on OBSERVED evidence it says so, because
 the GBA's hardware may differ.
 
+The ARM7DI variant's own items (V1-V7) are in [arm7di.md](arm7di.md); the U-items below
+carry over to it as HYPOTHESIS where the ARM7DI's data sheet is silent.
+
 ## U-items
 
 **U1. Misaligned word loads rotate.** `LDR` from an address with bits 1:0

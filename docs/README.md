@@ -12,7 +12,8 @@ Read in this order.
 | [disassembly.md](disassembly.md) | The disassembler's syntax, how it prints undefined encodings, and its comparison with mGBA, MAME and objdump, and the round trip through GNU as |
 | [debugging.md](debugging.md) | `DebugSession`, the console's commands, the command line, using them from a board |
 | [handoff-brief.md](handoff-brief.md) | The task for the session that builds the core: decisions, the bus contract, the harness, rungs, tooling, the user's decisions |
-| [requests.md](requests.md) | What boards ask of the core and is not built yet (D1: an ARM7DI variant for the Dreamcast's AICA) |
+| [arm7di.md](arm7di.md) | The ARM7DI variant (ARMv3, the Dreamcast AICA's CPU): its shape, items V1-V7 with evidence tags, what it shares with the ARM7TDMI path, its judges |
+| [requests.md](requests.md) | What boards ask of the core, built or not (D1: the ARM7DI variant, built 2026-12-07) |
 
 ## Findings made while gathering (2026-10-21)
 

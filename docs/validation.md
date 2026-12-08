@@ -244,3 +244,25 @@ way:
 | Rungs 2–3, ROMs | 5 of 5 (the 10 added ROMs: 6 pass) | 15 of 15 |
 | `pytest` (slow included) | 492 passed | 502 passed (10 added ROMs) |
 | Disassembler judge | no unexplained differences | no unexplained differences (147 more encodings classed "should-be bits differ": post-indexed halfword transfers with W = 1 are now marked nonstandard) |
+
+## The ARM7DI variant (2026-12-07)
+
+The variant (docs/arm7di.md) has one oracle of its own: the **ARM7DI Data Sheet** (ARM DDI
+0027D, manufacturer documentation, pinned in `scripts/pinned_files.json`). No hardware result,
+corpus or closed-box emulator was run for it; nobody in the family has a Dreamcast.
+
+| Judge | Tier | What it covers | Result (`3f63018`, PyPy 7.3.20) |
+| --- | --- | --- | --- |
+| `tests/test_arm7di.py`, removed classes | manufacturer (DS 4.1 lists the classes; that they trap is HYPOTHESIS, V2) | 13 encodings trap in DS 9.15's 2S + 1I + 1N; the ARM7TDMI still runs them | pass |
+| the same, MUL/MLA | manufacturer (DS 4.6.3, 9.3, 9.17) | 68 multipliers each, cycles against `m` written from DS 4.6.3's ranges; Rd = Rm (DS 4.6.1); flags (DS 4.6.2) | pass |
+| the same, T bit and coprocessors | manufacturer (DS 3.3, 6.6, 9.15, chapter 8) | MSR, MOVS return, restore_state; MRC/MCR/CDP/LDC/STC trap | pass |
+| the same, shared classes | the ARM7TDMI path (a detector of table mistakes, not hardware evidence) | 3,800 decode indices x 3 random encodings and states: same bus cycles and final state as the ARM7TDMI path | pass |
+| `scripts/arm7di_faults.py` | — | 10 variant faults and 3 ARM7TDMI-path faults | 13 of 13 caught |
+
+The ARM7TDMI path's rungs 0-4 were re-run at the same commit and score as before
+(docs/status.md). The shared classes' agreement means "matches the ARM7TDMI path", which is
+hardware evidence only where the ARM7DI's data sheet says the two agree (its cycle tables,
+read against timing.md); the rest is HYPOTHESIS (docs/arm7di.md "What the variant shares").
+Detectors for later: MAME's ARM7 run as a closed box on the Dreamcast boot ROM's sound driver
+(dreamcast-python docs/mame-oracle.md), and dc-arm7wrestler if its author grants terms.
+
