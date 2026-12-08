@@ -1,7 +1,9 @@
 [
  {
   "path": "reference/docs/arm7tdmi-trm-DDI0029G.pdf",
-  "url": "https://documentation-service.arm.com/static/5e8e1323fd977155116a3129",
+  "url": "https://web.archive.org/web/20260116181530id_/https://documentation-service.arm.com/static/5e8e1323fd977155116a3129",
+  "original_url": "https://documentation-service.arm.com/static/5e8e1323fd977155116a3129",
+  "copy_host": "the Wayback Machine (archive.org); its CDX index, checked 2026-12-07, gives this capture the same SHA-1 digest as the pinned bytes (identical file; the SHA-256 pin is unchanged). documentation-service.arm.com's robots.txt disallows automated clients, so it is not fetched from",
   "sha256": "cb608fa1b6db25c455df93d1a40bc6d12fd6a9d7c3d136011f2e722be0b7225a",
   "size": 1626856,
   "kind": "document",
@@ -19,7 +21,9 @@
  },
  {
   "path": "reference/docs/arm7di-data-sheet-ddi0027d.pdf",
-  "url": "https://documentation-service.arm.com/static/5ed11a2dca06a95ce53f8f99",
+  "url": "https://web.archive.org/web/20210207203757id_/https://documentation-service.arm.com/static/5ed11a2dca06a95ce53f8f99",
+  "original_url": "https://documentation-service.arm.com/static/5ed11a2dca06a95ce53f8f99",
+  "copy_host": "the Wayback Machine (archive.org); its CDX index, checked 2026-12-07, gives this capture the same SHA-1 digest as the pinned bytes (identical file; the SHA-256 pin is unchanged). documentation-service.arm.com's robots.txt disallows automated clients, so it is not fetched from",
   "sha256": "f36b660a5076a6ad2c052501cbf0d3fe716bc70389e18c4177fceab04b94b747",
   "size": 447819,
   "kind": "document",
