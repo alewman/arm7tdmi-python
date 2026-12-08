@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT AND Zlib
-"""Multiplies: MUL, MLA, UMULL, UMLAL, SMULL, SMLAL and Thumb's MUL (DS 4.7, 4.8, 5.4).
+"""Multiplies: MUL, MLA, UMULL, UMLAL, SMULL, SMLAL and Thumb's MUL (DS 4.7, 4.8, 5.4), and the
+ARM7DI variant's MUL and MLA (``_arm_mul_arm7di``, ``_arm_mla_arm7di``: docs/arm7di.md V3).
 
 Timing (TRM 6.20, timing.md tables 6-5 to 6-8): the prefetch, then ``m`` internal cycles at
 pc+12 for MUL, one more at pc+8 first for MLA, ``m + 1`` for UMULL and SMULL and ``m + 2`` for
@@ -65,6 +66,19 @@ def multiply_cycles(multiplier: int, signed: bool) -> int:
         if top == 0 or (signed and top == MASK32 >> shift):
             return m
     return 4
+
+
+def arm7di_multiply_cycles(multiplier: int) -> int:
+    """``m`` for the ARM7DI variant's MUL and MLA: 1S + mI (DOC: ARM7DI DS 4.6.3, 9.3, 9.17).
+
+    The ARM7DI's multiplier is a 2-bit Booth's algorithm with early termination: Rs is
+    shifted right two bits per cycle and the instruction ends when it is zero, "possibly
+    after an additional cycle to clear a pending borrow" (DS 9.3). The data sheet gives the
+    count: 1 for Rs = 0 or 1; ``m`` for Rs from 2^(2m-3) to 2^(2m-1)-1 (1 < m < 16); 16 for
+    Rs >= 2^29. Rs is taken unsigned: a negative multiplier is >= 2^29 and takes 16. In
+    bit lengths: ``m = (bit_length + 2) // 2``, at most 16.
+    """
+    return min(16, ((multiplier & MASK32).bit_length() + 2) // 2)
 
 
 # --------------------------------------------------------------------------- zaydlang's model
@@ -254,6 +268,49 @@ class MultiplyMixin(CoreMixin):
     def _arm_smlal(self, op: int) -> None:
         """SMLAL -- RdHi:RdLo += Rm x Rs, signed (DS 4.8)."""
         self._multiply_long(op, signed=True, accumulate=True)
+
+    def _multiply_arm7di(self, op: int, accumulate: bool) -> None:
+        """MUL and MLA on the ARM7DI variant (docs/arm7di.md V3).
+
+        Cycles (DOC: ARM7DI DS 9.3, table 16): the prefetch, then ``m`` internal cycles at
+        pc+12, MLA's accumulate costing nothing extra (DS 4.6.3: both forms 1S + mI); the next
+        fetch is S (table 16's last SEQ, a merged IS as C1). All three operands are read in the
+        first cycle, where DS 9.3 brings the accumulator to the ALU and Rs to the Booth's
+        shifter. Rd = Rm gives 0 for MUL (DOC: DS 4.6.1, "A MUL will give a zero result if
+        Rm=Rd": Rd is cleared before Rm is used); for MLA the data sheet says "meaningless" and
+        the core gives Rm x Rs + Rn as the ARM7TDMI path does (HYPOTHESIS). R15 as an operand
+        reads pc+12 and as Rd refills, as on the ARM7TDMI path (HYPOTHESIS; DS 4.6.1 forbids
+        both). With S: N and Z from the result, V unchanged (DOC: DS 4.6.2); C, "set to a
+        meaningless value" (DS 4.6.2), is left unchanged (HYPOTHESIS, V3: zaydlang's model
+        describes the ARM7TDMI's multiplier array, not this one).
+        """
+        self.r[15] = (self.r[15] + 4) & MASK32
+        rd = (op >> 16) & 0xF
+        rm_index = op & 0xF
+        rn = self._reg((op >> 12) & 0xF) if accumulate else 0
+        rm = self._reg(rm_index)
+        rs = self._reg((op >> 8) & 0xF)
+        for _ in range(arm7di_multiply_cycles(rs)):
+            self._idle(self.r[15])
+        result = 0 if not accumulate and rd == rm_index else (rm * rs + rn) & MASK32
+        if op & S_BIT:
+            self.cpsr = (
+                (self.cpsr & ~(FLAG_N | FLAG_Z))
+                | (FLAG_N if result >> 31 else 0)
+                | (FLAG_Z if result == 0 else 0)
+            )
+        self._set_reg(rd, result)
+        self.next_fetch_seq = True  # merged IS (C1)
+        if rd == 15:
+            self._refill()
+
+    def _arm_mul_arm7di(self, op: int) -> None:
+        """MUL -- the ARM7DI's: Rd = Rm x Rs in 1S + mI, 2-bit Booth (ARM7DI DS 4.6, 9.3)."""
+        self._multiply_arm7di(op, accumulate=False)
+
+    def _arm_mla_arm7di(self, op: int) -> None:
+        """MLA -- the ARM7DI's: Rd = Rm x Rs + Rn in 1S + mI (ARM7DI DS 4.6, 9.3)."""
+        self._multiply_arm7di(op, accumulate=True)
 
     def _thumb_mul(self, op: int) -> None:
         """MUL Rd,Rs -- format 4: Rd = Rs x Rd; N, Z and the multiplier's C (DS 5.4, TRM

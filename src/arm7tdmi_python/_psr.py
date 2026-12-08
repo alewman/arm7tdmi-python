@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from arm7tdmi_python._alu import ror32
 from arm7tdmi_python._core import MASK32, CoreMixin
-from arm7tdmi_python._modes import MODE_BITS, USR
+from arm7tdmi_python._modes import MODE_BITS, THUMB, USR
 
 FIELD_MASKS = (0x000000FF, 0x0000FF00, 0x00FF0000, 0xFF000000)
 
@@ -51,3 +51,19 @@ class PSRMixin(CoreMixin):
             self.cpsr = new & MASK32
         self.next_fetch_seq = True
         self.r[15] = (self.r[15] + 4) & MASK32
+
+    def _arm_msr_arm7di(self, op: int) -> None:
+        """MSR -- the ARM7DI variant: as on the ARM7TDMI, but PSR bit 5 (T) is a reserved bit
+        that reads 0 (ARM7DI DS 3.3 figure 7; docs/arm7di.md V4).
+
+        The ARMv3 part has no Thumb state, so no PSR write may enter it. Reading the reserved
+        bit as 0 is a HYPOTHESIS (DS 3.3: reserved bits "may read as one or zero"; an MSR then
+        MRS on a Dreamcast's sound CPU would settle it); the other reserved bits keep the
+        ARM7TDMI path's behaviour (HYPOTHESIS). The CPSR and the current SPSR are the only
+        registers an MSR writes, so clearing bit 5 in both after it is enough; exception entry
+        copies a CPSR that never holds it.
+        """
+        self._arm_msr(op)
+        self.cpsr &= ~THUMB
+        if self._spsr_bank is not None:
+            self.spsr[self._spsr_bank] &= ~THUMB

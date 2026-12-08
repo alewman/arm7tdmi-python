@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from arm7tdmi_python._tables import ARM_HANDLERS, THUMB_HANDLERS
+from arm7tdmi_python._tables import ARM7DI_HANDLERS, ARM_HANDLERS, THUMB_HANDLERS
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "arm7tdmi_python"
 
@@ -40,7 +40,7 @@ OWNERS: dict[str, frozenset[str]] = {
         "_exception.py": "SWI UNDEFINED CDP LDC STC MRC MCR",
     }.items()
 }
-HANDLER_NAMES = frozenset(ARM_HANDLERS) | frozenset(THUMB_HANDLERS)
+HANDLER_NAMES = frozenset(ARM_HANDLERS) | frozenset(THUMB_HANDLERS) | frozenset(ARM7DI_HANDLERS)
 _SEGMENT = re.compile(r"^(?P<word>[A-Z]+)(?:[<\s].*)?$")
 _CITATION = re.compile(r"\((?=[^)]*(?:DS \d|TRM|timing\.md|table \d|U\d+|C\d+))[^)]*\)\.?$")
 

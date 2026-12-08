@@ -15,6 +15,10 @@ CP14 is answered on the ARM7TDMI: MRC and MCR to it do not trap (U17; alyosha-ta
 opcode the prefetch read (bits 31:28 to N Z C V when Rd is R15); MCR is S+C and changes
 nothing; its next fetch is N (TRM tables 6-19, 6-20). CDP, LDC and STC to CP14 still trap
 (HYPOTHESIS; the corpus agrees, OBSERVED corpus v1).
+
+The ARM7DI variant (docs/arm7di.md) has no CP14: its ICEBreaker (ARM7DI DS chapter 8) lists
+watchpoint, control and status registers and no communications channel, so MRC and MCR trap
+for every coprocessor there (V5), and the ARMv4T-only encodings trap too (V2).
 """
 
 from __future__ import annotations
@@ -75,6 +79,31 @@ class ExceptionMixin(CoreMixin):
         self.r[15] = (self.r[15] + 4) & MASK32
         self._coprocessor_cycle(self.r[15])
         self.next_fetch_seq = False
+
+    def _arm_undefined_arm7di(self, op: int) -> None:
+        """UNDEFINED -- the ARM7DI variant: an ARMv4T encoding the ARMv3 part lacks (BX, UMULL,
+        UMLAL, SMULL, SMLAL, LDRH, STRH, LDRSB, LDRSH, LDRD, STRD) takes the undefined trap
+        (ARM7DI DS 4.1, 9.15; docs/arm7di.md V2).
+
+        HYPOTHESIS: DS 4.1's note says some codes "are not defined but do not cause the
+        Undefined instruction trap to be taken, for instance a Multiply instruction with bit 6
+        changed to a 1" (an LDRH), so what the part does with these is not documented; the
+        trap is the default dreamcast-python decision 5 asked for. dreamcast-python records the
+        question as its U14; a sound driver on a Dreamcast that executes each encoding and
+        reports through sound RAM what it did would settle it. The cost is DS 9.15's
+        2S + 1I + 1N (DOC), the same cycles as ``_undefined``.
+        """
+        self._undefined(4)
+
+    def _arm_mrc_arm7di(self, op: int) -> None:
+        """MRC -- the ARM7DI variant: no coprocessor answers, CP14 included: the undefined trap
+        (ARM7DI DS 6.6, 9.15; docs/arm7di.md V5)."""
+        self._undefined(4)
+
+    def _arm_mcr_arm7di(self, op: int) -> None:
+        """MCR -- the ARM7DI variant: no coprocessor answers, CP14 included: the undefined trap
+        (ARM7DI DS 6.6, 9.15; docs/arm7di.md V5)."""
+        self._undefined(4)
 
     def _thumb_swi(self, op: int) -> None:
         """SWI -- enter Supervisor mode in ARM state at vector 0x08 (DS 5.17, table 6-15)."""

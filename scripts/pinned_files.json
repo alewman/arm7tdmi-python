@@ -18,6 +18,15 @@
   "note": "Original site www.dwedit.org (set aside for the site's wishes, 2026-11-26); fetched from the Wayback Machine's copy (archive.org, snapshot 2026-03-20), same SHA-256 as the earlier pin (checked 2026-12-03; Aubrey's ruling that copies on other hosts are fine). ARM7TDMI Data Sheet, ARM DDI 0029E (August 1995): the only ARM-issued document with the full ARM and Thumb instruction set chapters (4 and 5) for this core; chapter 10 holds the same cycle tables as the TRM's chapter 6"
  },
  {
+  "path": "reference/docs/arm7di-data-sheet-ddi0027d.pdf",
+  "url": "https://documentation-service.arm.com/static/5ed11a2dca06a95ce53f8f99",
+  "sha256": "f36b660a5076a6ad2c052501cbf0d3fe716bc70389e18c4177fceab04b94b747",
+  "size": 447819,
+  "kind": "document",
+  "license": "ARM copyright ('Neither the whole nor any part ... may be adapted or reproduced'); published free on ARM's documentation service. Facts only: cite section and page.",
+  "note": "ARM7DI Data Sheet, ARM DDI 0027D, December 1994, 150 pages, text layer; the same pin as dreamcast-python's scripts/pinned_files.json. The ARM7DI variant's source (docs/arm7di.md): instruction set summary (4.1), MUL/MLA (4.6, 9.3), undefined and coprocessor absent (4.14, 6.6, 9.15), the PSR format (3.3). Cited as ARM7DI DS."
+ },
+ {
   "path": "reference/docs/gbatek.htm",
   "url": "https://problemkaputt.de/gbatek.htm",
   "sha256": "919ca0deac2fe11ecc4eda95fd95157772dd72e2ad69fff61bdbaa9fb53121c8",

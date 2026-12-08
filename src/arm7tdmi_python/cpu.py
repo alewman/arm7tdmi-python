@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Public ARM7TDMI CPU API.
+"""Public ARM7TDMI CPU API, and the ARM7DI variant (:class:`ARM7DI`, docs/arm7di.md).
 
 The host owns memory and every device. It passes ``read``, ``write`` and ``idle`` in, calls
 :meth:`ARM7TDMI.step`, and advances its devices **inside** the callbacks: every bus cycle is
@@ -15,12 +15,13 @@ from arm7tdmi_python._alu import ALUMixin
 from arm7tdmi_python._block import BlockMixin
 from arm7tdmi_python._branch import BranchMixin
 from arm7tdmi_python._exception import ExceptionMixin
-from arm7tdmi_python._modes import MASK_F, MASK_I, SVC
+from arm7tdmi_python._modes import MASK_F, MASK_I, SVC, THUMB
 from arm7tdmi_python._multiply import MultiplyMixin
 from arm7tdmi_python._psr import PSRMixin
 from arm7tdmi_python._swap import SwapMixin
-from arm7tdmi_python._tables import ARM_HANDLERS, THUMB_HANDLERS
+from arm7tdmi_python._tables import ARM7DI_HANDLERS, ARM_HANDLERS, THUMB_HANDLERS
 from arm7tdmi_python._transfer import TransferMixin
+from arm7tdmi_python.state import CPUState
 
 Read = Callable[[int, int, int], int]
 Write = Callable[[int, int, int, int], None]
@@ -83,3 +84,31 @@ class ARM7TDMI(
         and a board's skip-BIOS start."""
         self._cycles = 0
         self._set_pc(address)
+
+
+class ARM7DI(ARM7TDMI):
+    """The ARM7DI (ARMv3), the Dreamcast AICA's sound CPU: an ARM7TDMI with parts removed.
+
+    Chosen at construction; the bus contract, the callbacks and every other behaviour are the
+    ARM7TDMI's (docs/arm7di.md). From the ARM7DI Data Sheet (ARM DDI 0027D):
+
+    - no Thumb state: PSR bit 5 is reserved and reads 0 (V4), so the core never leaves ARM state;
+    - BX, the long multiplies, the halfword and signed transfers (and the LDRD/STRD space) take
+      the undefined trap (V2, HYPOTHESIS);
+    - MUL and MLA run on the ARM7DI's 2-bit Booth multiplier, 1S + mI (V3, DOC);
+    - no CP14: MRC and MCR trap for every coprocessor (V5).
+
+    The 26-bit configuration (PROG32/DATA32 low, DS 3.1.2) is not built: no judge needs it,
+    and the AICA's ARM runs in 32-bit mode (dreamcast-python, HYPOTHESIS).
+    """
+
+    def __init__(self, read: Read, write: Write, idle: Idle | None = None) -> None:
+        super().__init__(read, write, idle)
+        self._arm_table = [getattr(self, name) for name in ARM7DI_HANDLERS]
+        self._thumb_table = []  # unreachable: T never reads 1 (V4)
+
+    def restore_state(self, state: CPUState) -> None:
+        """Load a snapshot as the ARM7TDMI does, with PSR bit 5 cleared everywhere (V4)."""
+        super().restore_state(state)
+        self.cpsr &= ~THUMB
+        self.spsr[:] = [value & ~THUMB for value in self.spsr]

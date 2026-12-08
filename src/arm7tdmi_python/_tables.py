@@ -3,6 +3,7 @@
 
 ``ARM_HANDLERS[bits[27:20] << 4 | bits[7:4]]`` and ``THUMB_HANDLERS[bits[15:6]]`` name
 the handler method for every encoding; the rules are in the script's docstring.
+``ARM7DI_HANDLERS`` is the ARM table of the ARM7DI variant (ARMv3), indexed the same way.
 """
 
 ARM_HANDLERS = (
@@ -649,4 +650,519 @@ THUMB_HANDLERS = (
     "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix",
     # 0xFC00
     "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix", "_thumb_bl_suffix",
+)
+
+ARM7DI_HANDLERS = (
+    # 0x000
+    "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_mul_arm7di", "_arm_and", "_arm_undefined_arm7di", "_arm_and", "_arm_undefined_arm7di", "_arm_and", "_arm_undefined_arm7di",
+    # 0x010
+    "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_mul_arm7di", "_arm_and", "_arm_undefined_arm7di", "_arm_and", "_arm_undefined_arm7di", "_arm_and", "_arm_undefined_arm7di",
+    # 0x020
+    "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_mla_arm7di", "_arm_eor", "_arm_undefined_arm7di", "_arm_eor", "_arm_undefined_arm7di", "_arm_eor", "_arm_undefined_arm7di",
+    # 0x030
+    "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_mla_arm7di", "_arm_eor", "_arm_undefined_arm7di", "_arm_eor", "_arm_undefined_arm7di", "_arm_eor", "_arm_undefined_arm7di",
+    # 0x040
+    "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_mul_arm7di", "_arm_sub", "_arm_undefined_arm7di", "_arm_sub", "_arm_undefined_arm7di", "_arm_sub", "_arm_undefined_arm7di",
+    # 0x050
+    "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_mul_arm7di", "_arm_sub", "_arm_undefined_arm7di", "_arm_sub", "_arm_undefined_arm7di", "_arm_sub", "_arm_undefined_arm7di",
+    # 0x060
+    "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_mla_arm7di", "_arm_rsb", "_arm_undefined_arm7di", "_arm_rsb", "_arm_undefined_arm7di", "_arm_rsb", "_arm_undefined_arm7di",
+    # 0x070
+    "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_mla_arm7di", "_arm_rsb", "_arm_undefined_arm7di", "_arm_rsb", "_arm_undefined_arm7di", "_arm_rsb", "_arm_undefined_arm7di",
+    # 0x080
+    "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_undefined_arm7di", "_arm_add", "_arm_undefined_arm7di", "_arm_add", "_arm_undefined_arm7di", "_arm_add", "_arm_undefined_arm7di",
+    # 0x090
+    "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_undefined_arm7di", "_arm_add", "_arm_undefined_arm7di", "_arm_add", "_arm_undefined_arm7di", "_arm_add", "_arm_undefined_arm7di",
+    # 0x0A0
+    "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_undefined_arm7di", "_arm_adc", "_arm_undefined_arm7di", "_arm_adc", "_arm_undefined_arm7di", "_arm_adc", "_arm_undefined_arm7di",
+    # 0x0B0
+    "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_undefined_arm7di", "_arm_adc", "_arm_undefined_arm7di", "_arm_adc", "_arm_undefined_arm7di", "_arm_adc", "_arm_undefined_arm7di",
+    # 0x0C0
+    "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_undefined_arm7di", "_arm_sbc", "_arm_undefined_arm7di", "_arm_sbc", "_arm_undefined_arm7di", "_arm_sbc", "_arm_undefined_arm7di",
+    # 0x0D0
+    "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_undefined_arm7di", "_arm_sbc", "_arm_undefined_arm7di", "_arm_sbc", "_arm_undefined_arm7di", "_arm_sbc", "_arm_undefined_arm7di",
+    # 0x0E0
+    "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_undefined_arm7di", "_arm_rsc", "_arm_undefined_arm7di", "_arm_rsc", "_arm_undefined_arm7di", "_arm_rsc", "_arm_undefined_arm7di",
+    # 0x0F0
+    "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_undefined_arm7di", "_arm_rsc", "_arm_undefined_arm7di", "_arm_rsc", "_arm_undefined_arm7di", "_arm_rsc", "_arm_undefined_arm7di",
+    # 0x100
+    "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_swp", "_arm_mrs", "_arm_undefined_arm7di", "_arm_mrs", "_arm_undefined_arm7di", "_arm_mrs", "_arm_undefined_arm7di",
+    # 0x110
+    "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_swp", "_arm_tst", "_arm_undefined_arm7di", "_arm_tst", "_arm_undefined_arm7di", "_arm_tst", "_arm_undefined_arm7di",
+    # 0x120
+    "_arm_msr_arm7di", "_arm_undefined_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_swp", "_arm_msr_arm7di", "_arm_undefined_arm7di", "_arm_msr_arm7di", "_arm_undefined_arm7di", "_arm_msr_arm7di", "_arm_undefined_arm7di",
+    # 0x130
+    "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_swp", "_arm_teq", "_arm_undefined_arm7di", "_arm_teq", "_arm_undefined_arm7di", "_arm_teq", "_arm_undefined_arm7di",
+    # 0x140
+    "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_swp", "_arm_mrs", "_arm_undefined_arm7di", "_arm_mrs", "_arm_undefined_arm7di", "_arm_mrs", "_arm_undefined_arm7di",
+    # 0x150
+    "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_swp", "_arm_cmp", "_arm_undefined_arm7di", "_arm_cmp", "_arm_undefined_arm7di", "_arm_cmp", "_arm_undefined_arm7di",
+    # 0x160
+    "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_swp", "_arm_msr_arm7di", "_arm_undefined_arm7di", "_arm_msr_arm7di", "_arm_undefined_arm7di", "_arm_msr_arm7di", "_arm_undefined_arm7di",
+    # 0x170
+    "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_swp", "_arm_cmn", "_arm_undefined_arm7di", "_arm_cmn", "_arm_undefined_arm7di", "_arm_cmn", "_arm_undefined_arm7di",
+    # 0x180
+    "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_swp", "_arm_orr", "_arm_undefined_arm7di", "_arm_orr", "_arm_undefined_arm7di", "_arm_orr", "_arm_undefined_arm7di",
+    # 0x190
+    "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_swp", "_arm_orr", "_arm_undefined_arm7di", "_arm_orr", "_arm_undefined_arm7di", "_arm_orr", "_arm_undefined_arm7di",
+    # 0x1A0
+    "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_swp", "_arm_mov", "_arm_undefined_arm7di", "_arm_mov", "_arm_undefined_arm7di", "_arm_mov", "_arm_undefined_arm7di",
+    # 0x1B0
+    "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_swp", "_arm_mov", "_arm_undefined_arm7di", "_arm_mov", "_arm_undefined_arm7di", "_arm_mov", "_arm_undefined_arm7di",
+    # 0x1C0
+    "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_swp", "_arm_bic", "_arm_undefined_arm7di", "_arm_bic", "_arm_undefined_arm7di", "_arm_bic", "_arm_undefined_arm7di",
+    # 0x1D0
+    "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_swp", "_arm_bic", "_arm_undefined_arm7di", "_arm_bic", "_arm_undefined_arm7di", "_arm_bic", "_arm_undefined_arm7di",
+    # 0x1E0
+    "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_swp", "_arm_mvn", "_arm_undefined_arm7di", "_arm_mvn", "_arm_undefined_arm7di", "_arm_mvn", "_arm_undefined_arm7di",
+    # 0x1F0
+    "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_swp", "_arm_mvn", "_arm_undefined_arm7di", "_arm_mvn", "_arm_undefined_arm7di", "_arm_mvn", "_arm_undefined_arm7di",
+    # 0x200
+    "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and",
+    # 0x210
+    "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and", "_arm_and",
+    # 0x220
+    "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor",
+    # 0x230
+    "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor", "_arm_eor",
+    # 0x240
+    "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub",
+    # 0x250
+    "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub", "_arm_sub",
+    # 0x260
+    "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb",
+    # 0x270
+    "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb", "_arm_rsb",
+    # 0x280
+    "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add",
+    # 0x290
+    "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add", "_arm_add",
+    # 0x2A0
+    "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc",
+    # 0x2B0
+    "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc", "_arm_adc",
+    # 0x2C0
+    "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc",
+    # 0x2D0
+    "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc", "_arm_sbc",
+    # 0x2E0
+    "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc",
+    # 0x2F0
+    "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc", "_arm_rsc",
+    # 0x300
+    "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs",
+    # 0x310
+    "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst", "_arm_tst",
+    # 0x320
+    "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di",
+    # 0x330
+    "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq", "_arm_teq",
+    # 0x340
+    "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs", "_arm_mrs",
+    # 0x350
+    "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp", "_arm_cmp",
+    # 0x360
+    "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di", "_arm_msr_arm7di",
+    # 0x370
+    "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn", "_arm_cmn",
+    # 0x380
+    "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr",
+    # 0x390
+    "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr", "_arm_orr",
+    # 0x3A0
+    "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov",
+    # 0x3B0
+    "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov", "_arm_mov",
+    # 0x3C0
+    "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic",
+    # 0x3D0
+    "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic", "_arm_bic",
+    # 0x3E0
+    "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn",
+    # 0x3F0
+    "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn", "_arm_mvn",
+    # 0x400
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x410
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x420
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x430
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x440
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x450
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x460
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x470
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x480
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x490
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x4A0
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x4B0
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x4C0
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x4D0
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x4E0
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x4F0
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x500
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x510
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x520
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x530
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x540
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x550
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x560
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x570
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x580
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x590
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x5A0
+    "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str", "_arm_str",
+    # 0x5B0
+    "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr", "_arm_ldr",
+    # 0x5C0
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x5D0
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x5E0
+    "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb", "_arm_strb",
+    # 0x5F0
+    "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb", "_arm_ldrb",
+    # 0x600
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x610
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x620
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x630
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x640
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x650
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x660
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x670
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x680
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x690
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x6A0
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x6B0
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x6C0
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x6D0
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x6E0
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x6F0
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x700
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x710
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x720
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x730
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x740
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x750
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x760
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x770
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x780
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x790
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x7A0
+    "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined", "_arm_str", "_arm_undefined",
+    # 0x7B0
+    "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined", "_arm_ldr", "_arm_undefined",
+    # 0x7C0
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x7D0
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x7E0
+    "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined", "_arm_strb", "_arm_undefined",
+    # 0x7F0
+    "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined", "_arm_ldrb", "_arm_undefined",
+    # 0x800
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x810
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x820
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x830
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x840
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x850
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x860
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x870
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x880
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x890
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x8A0
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x8B0
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x8C0
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x8D0
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x8E0
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x8F0
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x900
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x910
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x920
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x930
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x940
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x950
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x960
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x970
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x980
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x990
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x9A0
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x9B0
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x9C0
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x9D0
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0x9E0
+    "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm", "_arm_stm",
+    # 0x9F0
+    "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm", "_arm_ldm",
+    # 0xA00
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA10
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA20
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA30
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA40
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA50
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA60
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA70
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA80
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xA90
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xAA0
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xAB0
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xAC0
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xAD0
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xAE0
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xAF0
+    "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b", "_arm_b",
+    # 0xB00
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB10
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB20
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB30
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB40
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB50
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB60
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB70
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB80
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xB90
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xBA0
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xBB0
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xBC0
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xBD0
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xBE0
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xBF0
+    "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl", "_arm_bl",
+    # 0xC00
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xC10
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xC20
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xC30
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xC40
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xC50
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xC60
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xC70
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xC80
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xC90
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xCA0
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xCB0
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xCC0
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xCD0
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xCE0
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xCF0
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xD00
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xD10
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xD20
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xD30
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xD40
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xD50
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xD60
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xD70
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xD80
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xD90
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xDA0
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xDB0
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xDC0
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xDD0
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xDE0
+    "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc", "_arm_stc",
+    # 0xDF0
+    "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc", "_arm_ldc",
+    # 0xE00
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xE10
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xE20
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xE30
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xE40
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xE50
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xE60
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xE70
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xE80
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xE90
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xEA0
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xEB0
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xEC0
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xED0
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xEE0
+    "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di", "_arm_cdp", "_arm_mcr_arm7di",
+    # 0xEF0
+    "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di", "_arm_cdp", "_arm_mrc_arm7di",
+    # 0xF00
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF10
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF20
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF30
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF40
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF50
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF60
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF70
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF80
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xF90
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xFA0
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xFB0
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xFC0
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xFD0
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xFE0
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
+    # 0xFF0
+    "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi", "_arm_swi",
 )
