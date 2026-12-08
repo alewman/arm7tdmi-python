@@ -72,9 +72,18 @@ class ARM7TDMI(
 
     def reset(self) -> None:
         """nRESET: Supervisor mode, ARM state, I and F set, PC = 0, then the two refill
-        fetches, N at 0 and S at 4 (TRM 2.10, 3.10). Other registers keep their values."""
+        fetches, N at 0 and S at 4 (TRM 2.10, 3.10). Other registers keep their values.
+
+        The masks the next interrupt sample is gated by (U14) are set too, as an exception
+        entry leaves them: no line is taken before the instruction at 0 (DOC: the reset sets I
+        and F before the core resumes at 0; OBSERVED: MAME 0.285's ARM7 takes no FIQ at a
+        Dreamcast sound driver's release with the AICA's FIQ line high, dreamcast-python
+        2026-12-08). Without this a core reset while running with F or I clear took the high
+        line at once, in the reset's Supervisor mode with the masks set."""
         self._switch_mode(SVC)
         self.cpsr = (self.cpsr | MASK_I | MASK_F) & ~0x20
+        self._irq_masked = True
+        self._fiq_masked = True
         self._cycles = 0
         self._set_pc(0)
 

@@ -153,7 +153,13 @@ also acts one instruction late; gba-python 2026-11-23). The reset core of
 2026-11-19 had clearing act late too; that cost the mGBA suite's "Timer
 count-up" table 224 of its 936 cases (not hardware-calibrated, owner's ruling;
 recorded, not used as the judge). F follows I by analogy (HYPOTHESIS: the GBA
-has no FIQ source to test it).
+has no FIQ source to test it). **A reset sets the latched masks** as an exception
+entry does (2026-12-08): the reset sets I and F before the core resumes at 0 (DOC:
+TRM 2.10), so no line is taken before the instruction at 0 (OBSERVED: MAME 0.285's
+ARM7 takes no FIQ when a Dreamcast game restarts its sound driver through ARMRST
+with the AICA's FIQ line high; dreamcast-python's board, keeping the masks of the
+instruction before the reset, took it at once and ran the game's FIQ handler
+uninitialised: Crazy Taxi's stop). Unit test `test_reset_sets_the_latched_masks`.
 
 **U15. Mode bits.** Bit 4 of the mode field reads 1 after any MSR that writes
 the control field (TEST ROM: alyosha-tas `psr` ReadMe, "upper bit of mode

@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
+**2026-12-08: a reset sets the latched masks (U14).** `reset()` set I and F in the CPSR but kept
+`_irq_masked`/`_fiq_masked` from the instruction before it, so a core reset while running with I
+or F clear took a high line at once, before the instruction at 0. dreamcast-python found it:
+Crazy Taxi restarts its sound driver through ARMRST with the AICA's FIQ line high, and the board
+entered the game's FIQ handler before the driver had set it up (MAME 0.285's ARM7 runs the
+instruction at 0: OBSERVED with dreamcast-python's `validation/arm_lockstep.py --load-state`).
+The reset now sets both latches, as an exception entry does (docs/undocumented-behavior.md U14).
+The GBA never resets the CPU after power-on (the latches start set), so gba-python's behaviour
+does not change. Test `test_reset_sets_the_latched_masks` (tests/test_state_latches.py, IRQ and
+FIQ); seeded fault `reset-keeps-latched-masks` in `scripts/arm7di_faults.py`. PyPy 7.3.20:
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| 2-4 | `pytest` | 717 passed, slow included (716 + 1) |
+| faults | `python scripts/arm7di_faults.py` | 14 of 14 caught (13 + 1) |
+| 1 | `python scripts/sst_gate.py` | 2,192,923 of 2,192,923; excluded C2 5,578, C6 1,499, C7 50,000; overridden C6 1 (unchanged) |
+
 **2026-12-07: the ARM7DI variant (request D1, docs/arm7di.md).** `ARM7DI(read, write, idle)`,
 a subclass of `ARM7TDMI` for the Dreamcast AICA's ARMv3 sound CPU: the ARMv4T-only encodings
 trap (V2, HYPOTHESIS), MUL/MLA take the ARM7DI's 1S + mI (V3, DOC: ARM7DI DS 4.6.3, 9.3), no T

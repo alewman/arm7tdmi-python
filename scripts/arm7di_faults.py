@@ -7,7 +7,8 @@ The ARM7DI faults (docs/arm7di.md) run against tests/test_arm7di.py. Three ARM7T
 check that the existing judges still catch theirs after the variant was added: a dropped
 multiply I cycle (tests/test_bus_schedule.py), a flipped multiply carry
 (tests/test_multiply_model.py, needs scripts/build_referees.py) and the IRQ-mask latch not
-restored (tests/test_state_latches.py).
+restored (tests/test_state_latches.py). One more (2026-12-08): a reset that keeps the masks
+latched before it (tests/test_state_latches.py).
 
     python scripts/arm7di_faults.py            # every fault
     python scripts/arm7di_faults.py bx-accepted mul-booth-timing
@@ -147,6 +148,18 @@ def restore(self, state):
     original(self, state)
     self._irq_masked = bool(self.cpsr & 0x80)
 ARM7TDMI.restore_state = restore
+""",
+        "tests/test_state_latches.py",
+    ),
+    "reset-keeps-latched-masks": (
+        """
+from arm7tdmi_python.cpu import ARM7TDMI
+original = ARM7TDMI.reset
+def reset(self):
+    irq, fiq = self._irq_masked, self._fiq_masked
+    original(self)
+    self._irq_masked, self._fiq_masked = irq, fiq
+ARM7TDMI.reset = reset
 """,
         "tests/test_state_latches.py",
     ),

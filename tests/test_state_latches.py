@@ -136,3 +136,21 @@ def test_defaults_follow_cpsr():
     assert cpu.pending_interrupt() == 0x12
     cpu.restore_state(start_state([NOP, NOP], cpsr=SYS | 0x80))
     assert cpu.pending_interrupt() is None
+
+
+def test_reset_sets_the_latched_masks():
+    """A reset while the core runs with I and F clear (a Dreamcast sound driver restarted by
+    the SH-4 through ARMRST, the AICA's FIQ line high): the reset sets I and F and the masks
+    U14 samples with, so the next step executes the instruction at 0 instead of taking the
+    line (DOC: TRM 2.10; OBSERVED: MAME 0.285's ARM7, dreamcast-python 2026-12-08)."""
+    for line in ("fiq", "irq"):
+        log: list = []
+        cpu = ARM7TDMI(*bus({}, log))
+        cpu.restore_state(start_state([NOP, NOP], cpsr=SYS))  # I and F clear
+        cpu.step()  # an instruction ends with the masks clear
+        cpu.reset()
+        setattr(cpu, line, True)
+        cpu.step()
+        assert cpu.cpsr & 0x1F == 0x13, line  # still Supervisor: no entry
+        assert (cpu.r[15] - 8) & 0xFFFFFFFF == 4, line  # the instruction at 0 ran
+        assert cpu.pending_interrupt() is None, line
