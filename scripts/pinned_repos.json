@@ -31,8 +31,11 @@
   "url": "https://github.com/destoer/armwrestler-gba-fixed",
   "rev": "802e55ad61b421f4bbbc6f74f96aa4e5df4d630f",
   "date": "2020-06-05T19:16:37+01:00",
-  "sparse": [],
-  "license": "none stated",
+  "sparse": [
+   "/README",
+   "/*.gba"
+  ],
+  "license": "none stated (run only: the prebuilt ROMs and README; its source is not fetched, licence follow-up 2026-12-12)",
   "note": "ARMWrestler (interactive, needs keypad + display: a board-level test) with destoer's fix from Arisotura's arm7wrestler"
  },
  {
@@ -40,8 +43,12 @@
   "url": "https://github.com/DenSinH/FuzzARM",
   "rev": "a675329cd57da48e3e406216ba2d79dd7e09ee20",
   "date": "2022-06-14T19:16:14+02:00",
-  "sparse": [],
-  "license": "GPL-3.0",
+  "sparse": [
+   "/README.md",
+   "/LICENSE",
+   "/*.gba"
+  ],
+  "license": "GPL-3.0 (run only: the five prebuilt ROMs, README and LICENSE; its generator source is not fetched, licence follow-up 2026-12-12)",
   "note": "DenSinH's random test ROM generator plus 5 prebuilt ROMs; expected values computed by its Python generator (emulator-derived)"
  },
  {

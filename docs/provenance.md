@@ -221,3 +221,38 @@ before and after, "no unexplained differences" (OBSERVED). No closed-box build i
   this repository's ARM7TDMI path. dreamcast-python's docs/aica.md (MIT, own family) was read
   for the request. No emulator source was opened; MAME's ARM7 and dc-arm7wrestler were not
   used (the latter has no licence: cited only, never fetched). Verdict: clean.
+
+## Licence follow-up (2026-12-12)
+
+The lineage steward's sweep read this file's first-audit table and its 2026-11-24 section as
+current. Where each item stands now, checked against the tree:
+
+- **Behaviour written with NanoBoyAdvance's source open (first-audit table).** Superseded by
+  Wave 2 (2026-11-19): every flagged behaviour was moved aside unread and rewritten from ARM's
+  documents, GBATEK, MIT test ROMs and the MIT corpus, and the history was reset to one commit
+  on 2026-11-22. What Wave 2 did **not** rewrite is the original build's documented paths, which
+  the first audit judged clean (DS, TRM, GBATEK) but which were written in sessions that kept
+  NBA's ARM core open as a consultant: `_alu.py` (shifter, data processing, Thumb ALU) except
+  `_hi_operands`; `_branch.py` except `_thumb_bx`; `_transfer.py` (LDR/STR, halfword and Thumb
+  loads and stores) except `_arm_ldrd`/`_arm_strd`; the rest of `_core.py` (`step`, `_tick`,
+  `_fetch`/`_read`/`_write`/`_idle`, interrupts, `_execute_thumb`, state capture);
+  `cpu.py`; and the disassembler's functions not named in the Wave 2 table. No line of them is
+  known to follow NBA's code, and no comparison was run (the session that would have run
+  `provenance_check.py` against NBA was refused). This exposure is reported to Aubrey
+  (NEEDS-AUBREY.md, 2026-12-12) with a clean-room plan.
+- **The zlib block in `_multiply.py`.** Superseded: the NBA-sourced `carry_*` functions are gone
+  (Wave 2); `booth_multiply` is transcribed from zaydlang's own `multiplication-algorithm`
+  repository (`impl.h`, `bitwise.h` at `29cef09`), whose `LICENSE` is zlib, with that notice kept
+  in the file and in `NOTICE` (SPDX `MIT AND Zlib`). Nothing in it came from a GPL file.
+- **Closed-box pins for NBA and mGBA.** Superseded: both moved to emu-tools-gpl on 2026-11-25
+  (`tools/nanoboyadvance`, `tools/mgba`); neither is in `scripts/pinned_repos.json` or
+  `reference/` now.
+- **The Codeberg host.** NanoBoyAdvance's only live host is codeberg.org, set aside for the
+  site's wishes; emu-tools-gpl's `tools/nanoboyadvance` 0.1.1 no longer downloads from it (the
+  two pins already fetched are kept; a new pin's archive is fetched by hand, `NBA_ARCHIVE`).
+- **Moved out, unopened**, to `/data/backup/licence-moveout-2026-12-12/arm7tdmi-python/`: the
+  git-ignored `trash/` (the twelve `*.py.removed` modules Wave 2 moved aside, i.e. the code
+  written with NBA's source open), and the whole checkouts of FuzzARM (GPL-3.0: its Python
+  generator, assembler sources and FASMARM) and armwrestler-gba-fixed (no licence: its
+  source). Both pins are now sparse to the prebuilt ROMs, README and LICENSE (run only, as
+  sources.md says) and were refetched at the same revisions.
