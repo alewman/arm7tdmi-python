@@ -238,8 +238,12 @@ current. Where each item stands now, checked against the tree:
   `_fetch`/`_read`/`_write`/`_idle`, interrupts, `_execute_thumb`, state capture);
   `cpu.py`; and the disassembler's functions not named in the Wave 2 table. No line of them is
   known to follow NBA's code, and no comparison was run (the session that would have run
-  `provenance_check.py` against NBA was refused). This exposure is reported to Aubrey
-  (NEEDS-AUBREY.md, 2026-12-12) with a clean-room plan.
+  `provenance_check.py` against NBA was refused). This exposure was reported to Aubrey
+  (NEEDS-AUBREY.md, 2026-12-12) with a clean-room plan. **Decided (Aubrey, 2026-12-12): no
+  rewrite and no similarity check.** The line is copied expression, not exposure, and no
+  copied expression is known here; the exposure stays recorded above as it happened. A
+  similarity check (a closed box from emu-tools-gpl) is the step only if evidence of copying
+  turns up later.
 - **The zlib block in `_multiply.py`.** Superseded: the NBA-sourced `carry_*` functions are gone
   (Wave 2); `booth_multiply` is transcribed from zaydlang's own `multiplication-algorithm`
   repository (`impl.h`, `bitwise.h` at `29cef09`), whose `LICENSE` is zlib, with that notice kept
